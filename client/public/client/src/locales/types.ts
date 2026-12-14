@@ -314,6 +314,7 @@ export interface LocaleMessages {
     };
     projects: {
       balconyX: { description: string };
+      damascene: { description: string };
       theraNeckEcommerce: { description: string };
       moesTuinen: { description: string };
       amstelhofConnect: { description: string };
@@ -366,6 +367,8 @@ export interface LocaleMessages {
       unity: string;
       socialVr: string;
       worldDesign: string;
+      culturalHeritage: string;
+      interactionDesign: string;
     };
   };
   projectDetails: {
@@ -556,6 +559,26 @@ export interface LocaleMessages {
         financialExportPlan: string;
       };
     };
+    damascene: {
+      title: string;
+      subtitle: string;
+      role: string;
+      client: string;
+      primaryActionLabel: string;
+      description: string;
+      challenge: string;
+      solution: string;
+      impact: string;
+      galleryTitles: {
+        courtyardDay: string;
+        liwanDay: string;
+        courtyardNight: string;
+        coffeePour: string;
+        coffeeSetNight: string;
+        liwanEvening: string;
+        guideBook: string;
+      };
+    };
     balconyX: {
       title: string;
       subtitle: string;
@@ -647,6 +670,7 @@ export interface LocaleMessages {
     };
     slides: {
       balconyX: { title: string; description: string; category: string };
+      damascene: { title: string; description: string; category: string };
       pphe: { title: string; description: string; category: string };
       theraNeck: { title: string; description: string; category: string };
       hallenCity: { title: string; description: string; category: string };

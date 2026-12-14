@@ -315,6 +315,10 @@ export const en: LocaleMessages = {
       webOptimizationUxUi: "Web Optimization & UX/UI",
     },
     projects: {
+damascene: {
+  description:
+    "A live social VR visit to a traditional Damascus courtyard house: a fountain, striped stone, a shaded liwan, and an Arabic coffee set you can pour and share with friends.",
+},
       balconyX: {
         description:
           "A live social VR world on Altspace: a rooftop and balcony above a night-time city where friends watch videos together, play, change the weather and hang out.",
@@ -404,6 +408,8 @@ export const en: LocaleMessages = {
       unity: "Unity",
       socialVr: "Social VR",
       worldDesign: "World Design",
+      culturalHeritage: "Cultural Heritage",
+      interactionDesign: "Interaction Design",
     },
   },
   projectDetails: {
@@ -644,16 +650,36 @@ export const en: LocaleMessages = {
         financialExportPlan: "Financial Export Plan (Excel File)",
       },
     },
+damascene: {
+  title: "A Damascene House",
+  subtitle: "A Social VR Visit to a Traditional Damascus Courtyard House",
+  role: "Concept, Research, World & Interaction Design",
+  client: "Self-Initiated · Altspace",
+  primaryActionLabel: "Visit the World on Altspace",
+  description: "A Damascene House is a **live social VR world** on Altspace where friends visit a traditional Damascus courtyard house together. A Damascene house looks inward: plain walls to the street, and all its beauty facing an open courtyard with a fountain, plants and striped ablaq stone. Visitors walk through the courtyard, sit in the shaded **liwan**, climb the stairs to the upper galleries and share Arabic coffee.\n\nDamascus is part of my heritage, and most people will never get to visit a house like this. I wanted to welcome them into one, the way a Damascene family welcomes its guests. I did the research, the concept and the design of every space and interaction, and built it in **Unity**, where I used Claude Code and Google's Antigravity for coding-related tasks and Meshy for some of the props.",
+  challenge: "A heritage place only works in VR if it feels **calm, real and lived-in**, not like a museum diorama. It also had to tell visitors about Damascus without walls of text, give a group of friends something to do together, and run smoothly on a **standalone Quest 3** headset with a strict frame budget.",
+  solution: "- **Small but rich:** I focused on the courtyard and the liwan and dropped the entrance corridor and reception hall I first planned, so the spaces people actually spend time in could be done well\n- **One interactive moment:** the world is mostly calm, except for a shared **Arabic coffee set**: pick up the dallah, pour into the cups, sip, spill and pass around dates, because serving coffee is the heart of Damascene hospitality\n- **A welcome guide instead of signs:** an 8-spread guide book on a lectern introduces Damascus, the house, the music and a local story, in a warm \"ahla wa sahla\" tone\n- **Shared mood controls:** one Day/Night button and one Music button (the Syrian folk song Ta'i al-Fay) that change the world for everyone in the room\n- **Built for the headset:** I measured frame times on the Quest 3 and optimised step by step: baked night lamps, one realtime sun or moon, lighter props, and glow effects that switch off when they are not visible",
+  impact: "A Damascene House is **published and live**. It is my second complete VR world, and more personal than the first. It taught me to design from research and reference images, to choose **one memorable interaction** instead of many small ones, and to trade detail for comfort when a headset sets the limits.\n\nMost of all, it does what I like doing most: turning an idea into a place people enjoy, built to feel welcoming to people from other cultures.",
+  galleryTitles: {
+    courtyardDay: "Courtyard by Day",
+    liwanDay: "The Liwan",
+    liwanEvening: "The Liwan in the Evening",
+    courtyardNight: "Courtyard at Night",
+    coffeePour: "Pouring Arabic Coffee",
+    coffeeSetNight: "Coffee Set at Night",
+    guideBook: "Welcome Guide Book",
+  },
+},
     balconyX: {
       title: "Balcony X 2.0",
       subtitle: "A Social VR World for Watching, Playing and Hanging Out Together",
       role: "Concept, World Design & AI-Directed Build",
       client: "Self-Initiated · Altspace",
       primaryActionLabel: "Visit the World on Altspace",
-      description: "Balcony X 2.0 is a **live social VR world** on Altspace: a rooftop and balcony above a night-time city where friends meet to watch videos together, play, and simply hang out.\n\nIt reimagines the original Balcony X from the first AltspaceVR with a fresh look and new features. I defined the concept, the mood and every interaction, then built it in **Unity** with the Altspace Creator SDK, directing AI coding agents for the scripting and scene work.",
+      description: "Balcony X 2.0 is a **live social VR world** on Altspace: a rooftop and balcony above a night-time city where friends meet to watch videos together, play, and simply hang out.\n\nIt reimagines the original Balcony X from the first AltspaceVR with a fresh look and new features. I defined the concept, the mood and every interaction, then built it in **Unity** with the Altspace Creator SDK, where I used Claude Code and Google's Antigravity for coding-related tasks.",
       challenge: "Social VR spaces often feel empty or confusing: people arrive, don't know what to do, and leave. The challenge was to design a place that feels **cozy and alive the moment you arrive**, gives groups of friends **easy shared activities**, and still runs smoothly on standalone VR headsets with strict performance limits.",
       solution: "- **Shared watching:** video projectors on the balcony and the rooftop, plus a lounge TV and an elevator display, so a group can watch together\n- **One control center:** a Balcony World Kiosk where visitors control the projectors, drone shows, games and the weather, so nobody needs instructions\n- **Mood and atmosphere:** weather changes (clear, fog, rain, snow), string lights, a rooftop fireplace and a city skyline\n- **Things to discover:** a playable piano, an elevator and small details that reward exploring\n- **Performance:** baked lighting and optimized assets to keep the world smooth in VR",
-      impact: "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nIt is the foundation for my next world, **A Damascene House**: a calm VR recreation of a traditional Damascus courtyard house.",
+      impact: "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nMy second world, **A Damascene House**, is now live too: a calm VR visit to a traditional Damascus courtyard house.",
       galleryTitles: {
         projector: "Balcony Projector",
         rooftopFireplace: "Rooftop Fireplace",
@@ -741,6 +767,11 @@ export const en: LocaleMessages = {
       brandActivation: "Brand Activation",
     },
     slides: {
+damascene: {
+  title: "A Damascene House",
+  description: "A social VR visit to a traditional Damascus courtyard house.",
+  category: "Creative Technology",
+},
       balconyX: {
         title: "Balcony X 2.0",
         description: "A social VR world for hanging out together.",

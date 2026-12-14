@@ -17,6 +17,16 @@ export function useProjects(): ProjectMetadata[] {
 
   return [
     {
+      id: "damascene-house",
+      title: "A Damascene House",
+      categoryValue: "interactive-xr",
+      category: messages.portfolio.filters.interactiveXr,
+      image: "/images/damascene-gallery/card.jpg",
+      description: messages.portfolio.projects.damascene.description,
+      tags: [messages.portfolio.tags.culturalHeritage, messages.portfolio.tags.socialVr, messages.portfolio.tags.interactionDesign, messages.portfolio.tags.worldDesign],
+      tagValues: ["cultural-heritage", "social-vr", "interaction-design", "world-design"]
+    },
+    {
       id: "balcony-x",
       title: "Balcony X 2.0",
       categoryValue: "interactive-xr",

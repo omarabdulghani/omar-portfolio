@@ -17,7 +17,7 @@ export default function Home() {
 
   const allProjects = useProjects();
 
-  const featuredIds = ["moonlit-firefly-bloom", "balcony-x", "patronapp", "amstelhof-connect", "moes-tuinen", "pphe-hotel", "theraneck-ecommerce", "hallencity"];
+  const featuredIds = ["moonlit-firefly-bloom", "damascene-house", "patronapp", "amstelhof-connect", "moes-tuinen", "pphe-hotel", "theraneck-ecommerce", "hallencity"];
   const featuredProjects = featuredIds
     .map(id => allProjects.find(p => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -30,6 +30,7 @@ export default function Home() {
       const isPatronApp = p.id === "patronapp";
       const isMoonlit = p.id === "moonlit-firefly-bloom";
       const isBalconyX = p.id === "balcony-x";
+      const isDamascene = p.id === "damascene-house";
       const isAmstelhof = p.id === "amstelhof-connect";
       const isMoesTuinen = p.id === "moes-tuinen";
       const isPPHE = p.id === "pphe-hotel";
@@ -37,7 +38,9 @@ export default function Home() {
       const isHallenCity = p.id === "hallencity";
       const hasVideo = isPatronApp || isMoonlit || isAmstelhof || isMoesTuinen || isPPHE || isTheraNeck || isHallenCity;
       
-      const slideData = isBalconyX
+      const slideData = isDamascene
+        ? messages.heroSlides.slides.damascene
+        : isBalconyX
         ? messages.heroSlides.slides.balconyX
         : isPPHE
         ? messages.heroSlides.slides.pphe

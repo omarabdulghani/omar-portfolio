@@ -317,6 +317,10 @@ export const nl: LocaleMessages = {
       webOptimizationUxUi: "Web-optimalisatie & UX/UI",
     },
     projects: {
+damascene: {
+  description:
+    "Een live sociale VR-wereld: een bezoek aan een traditioneel Damasceens huis met binnenplaats, fontein, gestreepte steen, een schaduwrijke liwan en een Arabische koffieset die je met vrienden kunt inschenken en delen.",
+},
       balconyX: {
         description:
           "Een live sociale VR-wereld op Altspace: een dakterras en balkon boven een stad bij nacht, waar vrienden samen video's kijken, spelletjes spelen, het weer veranderen en ontspannen.",
@@ -406,6 +410,8 @@ export const nl: LocaleMessages = {
       unity: "Unity",
       socialVr: "Sociale VR",
       worldDesign: "Werelddesign",
+      culturalHeritage: "Cultureel erfgoed",
+      interactionDesign: "Interactieontwerp",
     },
   },
   projectDetails: {
@@ -646,16 +652,36 @@ export const nl: LocaleMessages = {
         financialExportPlan: "Financieel exportplan (Excel-bestand)",
       },
     },
+damascene: {
+  title: "A Damascene House",
+  subtitle: "Een sociaal VR-bezoek aan een traditioneel Damasceens huis met binnenplaats",
+  role: "Concept, onderzoek, wereld- en interactieontwerp",
+  client: "Eigen initiatief · Altspace",
+  primaryActionLabel: "Bezoek de wereld op Altspace",
+  description: "A Damascene House is een **live sociale VR-wereld** op Altspace, waar vrienden samen een traditioneel Damasceens huis bezoeken. Zo'n huis kijkt naar binnen: kale muren aan de straatkant, en alle schoonheid rond een open binnenplaats met een fontein, planten en gestreepte ablaq-steen. Bezoekers lopen over de binnenplaats, zitten in de schaduwrijke **liwan**, klimmen de trap op naar de galerijen en drinken samen Arabische koffie.\n\nDamascus is een deel van mijn achtergrond, en de meeste mensen zullen zo'n huis nooit bezoeken. Ik wilde ze er welkom heten, zoals een Damasceense familie haar gasten ontvangt. Ik deed het onderzoek, bedacht het concept en ontwierp elke ruimte en interactie. Ik bouwde de wereld in **Unity**, waarbij ik Claude Code en Google's Antigravity gebruikte voor de codeertaken en Meshy voor een deel van de objecten.",
+  challenge: "Een erfgoedplek werkt in VR alleen als die **rustig, echt en bewoond** voelt, niet als een museumdiorama. De wereld moest bezoekers ook iets over Damascus vertellen zonder muren vol tekst, een groep vrienden iets geven om samen te doen, en soepel draaien op een **losse Quest 3-headset** met een strikt framebudget.",
+  solution: "- **Klein maar rijk:** ik koos voor de binnenplaats en de liwan en schrapte de gang bij de ingang en de ontvangstzaal die ik eerst had gepland, zodat de ruimtes waar mensen echt tijd doorbrengen goed konden worden\n- **Eén interactief moment:** de wereld is grotendeels rustig, op een gedeelde **Arabische koffieset** na: pak de dallah op, schenk in de kopjes, neem een slok, mors en deel dadels, want koffie schenken is het hart van de Damasceense gastvrijheid\n- **Een welkomstgids in plaats van bordjes:** een gidsboek van 8 spreads op een lessenaar vertelt over Damascus, het huis, de muziek en een lokaal verhaal, in een warme \"ahla wa sahla\"-toon\n- **Gedeelde sfeerknoppen:** één Dag/Nacht-knop en één Muziekknop (het Syrische volkslied Ta'i al-Fay) die de wereld voor iedereen in de ruimte veranderen\n- **Gebouwd voor de headset:** ik mat de frametijden op de Quest 3 en optimaliseerde stap voor stap: gebakken nachtlampen, één realtime zon of maan, lichtere objecten en gloei-effecten die uitgaan als je ze niet ziet",
+  impact: "A Damascene House is **gepubliceerd en live**. Het is mijn tweede complete VR-wereld, en persoonlijker dan de eerste. Ik leerde ontwerpen vanuit onderzoek en referentiebeelden, kiezen voor **één interactie die bijblijft** in plaats van veel kleine, en detail inruilen voor comfort als de headset de grenzen bepaalt.\n\nVooral doet het wat ik het liefst doe: een idee omzetten in een plek waar mensen van genieten, gemaakt om mensen uit andere culturen welkom te laten voelen.",
+  galleryTitles: {
+    courtyardDay: "Binnenplaats overdag",
+    liwanDay: "De liwan",
+    liwanEvening: "De liwan in de avond",
+    courtyardNight: "Binnenplaats bij nacht",
+    coffeePour: "Arabische koffie inschenken",
+    coffeeSetNight: "Koffieset bij nacht",
+    guideBook: "Welkomstgids",
+  },
+},
     balconyX: {
       title: "Balcony X 2.0",
       subtitle: "Een sociale VR-wereld om samen video's te kijken, te spelen en te chillen",
       role: "Concept, wereldontwerp & AI-gestuurde bouw",
       client: "Eigen initiatief · Altspace",
       primaryActionLabel: "Bezoek de wereld op Altspace",
-      description: "Balcony X 2.0 is een **live sociale VR-wereld** op Altspace: een dakterras en balkon boven een stad bij nacht, waar vrienden samenkomen om samen video's te kijken, te spelen en gewoon te chillen.\n\nHet is een nieuwe versie van de originele Balcony X uit het eerste AltspaceVR, met een frisse look en nieuwe functies. Ik bedacht het concept, de sfeer en elke interactie, en bouwde de wereld daarna in **Unity** met de Altspace Creator SDK. Voor de scripts en het scènewerk stuurde ik AI-codeeragents aan.",
+      description: "Balcony X 2.0 is een **live sociale VR-wereld** op Altspace: een dakterras en balkon boven een stad bij nacht, waar vrienden samenkomen om samen video's te kijken, te spelen en gewoon te chillen.\n\nHet is een nieuwe versie van de originele Balcony X uit het eerste AltspaceVR, met een frisse look en nieuwe functies. Ik bedacht het concept, de sfeer en elke interactie, en bouwde de wereld daarna in **Unity** met de Altspace Creator SDK. Daarbij gebruikte ik Claude Code en Google's Antigravity voor de codeertaken.",
       challenge: "Sociale VR-ruimtes voelen vaak leeg of verwarrend: mensen komen binnen, weten niet wat ze moeten doen en vertrekken weer. De uitdaging was een plek te ontwerpen die **vanaf het eerste moment gezellig en levendig voelt**, groepen vrienden **makkelijke gedeelde activiteiten** biedt en toch soepel draait op standalone VR-headsets met strenge prestatiegrenzen.",
       solution: "- **Samen kijken:** videoprojectoren op het balkon en het dakterras, plus een tv in de lounge en een scherm in de lift, zodat een groep samen kan kijken\n- **Eén bedieningscentrum:** een Balcony World Kiosk waarmee bezoekers de projectoren, droneshows, spellen en het weer bedienen, zodat niemand uitleg nodig heeft\n- **Sfeer:** weersveranderingen (helder, mist, regen, sneeuw), lichtslingers, een open haard op het dak en een skyline van de stad\n- **Dingen om te ontdekken:** een bespeelbare piano, een lift en kleine details die verkennen belonen\n- **Prestaties:** baked lighting en geoptimaliseerde assets, zodat de wereld soepel blijft draaien in VR",
-      impact: "Balcony X 2.0 is **gepubliceerd en live**. Het is mijn eerste complete VR-wereld. Ik leerde hoe ik een grote creatieve bouw met veel onderdelen aanstuur, van idee tot release: ontwerpen voor groepen in plaats van losse gebruikers, sfeer in balans brengen met de prestaties van een headset, en functies vindbaar maken zonder handleiding.\n\nHet is de basis voor mijn volgende wereld, **A Damascene House**: een rustige VR-versie van een traditioneel Damasceens huis met binnenplaats.",
+      impact: "Balcony X 2.0 is **gepubliceerd en live**. Het is mijn eerste complete VR-wereld. Ik leerde hoe ik een grote creatieve bouw met veel onderdelen aanstuur, van idee tot release: ontwerpen voor groepen in plaats van losse gebruikers, sfeer in balans brengen met de prestaties van een headset, en functies vindbaar maken zonder handleiding.\n\nMijn tweede wereld, **A Damascene House**, is nu ook live: een rustig VR-bezoek aan een traditioneel Damasceens huis met binnenplaats.",
       galleryTitles: {
         projector: "Balkonprojector",
         rooftopFireplace: "Open haard op het dak",
@@ -743,6 +769,11 @@ export const nl: LocaleMessages = {
       brandActivation: "Brand Activation",
     },
     slides: {
+damascene: {
+  title: "A Damascene House",
+  description: "Een sociaal VR-bezoek aan een traditioneel Damasceens huis.",
+  category: "Creatieve technologie",
+},
       balconyX: {
         title: "Balcony X 2.0",
         description: "Een sociale VR-wereld om samen te chillen.",
