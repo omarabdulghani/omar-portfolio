@@ -317,10 +317,10 @@ export const nl: LocaleMessages = {
       webOptimizationUxUi: "Web-optimalisatie & UX/UI",
     },
     projects: {
-damascene: {
-  description:
-    "Een live sociale VR-wereld: een bezoek aan een traditioneel Damasceens huis met binnenplaats, fontein, gestreepte steen, een schaduwrijke liwan en een Arabische koffieset die je met vrienden kunt inschenken en delen.",
-},
+      damascene: {
+        description:
+          "Een live sociale VR-wereld: een bezoek aan een traditioneel Damasceens huis met binnenplaats, fontein, gestreepte steen, een schaduwrijke liwan en een Arabische koffieset die je met vrienden kunt inschenken en delen.",
+      },
       balconyX: {
         description:
           "Een live sociale VR-wereld op Altspace: een dakterras en balkon boven een stad bij nacht, waar vrienden samen video's kijken, spelletjes spelen, het weer veranderen en ontspannen.",
@@ -652,26 +652,26 @@ damascene: {
         financialExportPlan: "Financieel exportplan (Excel-bestand)",
       },
     },
-damascene: {
-  title: "A Damascene House",
-  subtitle: "Een sociaal VR-bezoek aan een traditioneel Damasceens huis met binnenplaats",
-  role: "Concept, onderzoek, wereld- en interactieontwerp",
-  client: "Eigen initiatief · Altspace",
-  primaryActionLabel: "Bezoek de wereld op Altspace",
-  description: "A Damascene House is een **live sociale VR-wereld** op Altspace, waar vrienden samen een traditioneel Damasceens huis bezoeken. Zo'n huis kijkt naar binnen: kale muren aan de straatkant, en alle schoonheid rond een open binnenplaats met een fontein, planten en gestreepte ablaq-steen. Bezoekers lopen over de binnenplaats, zitten in de schaduwrijke **liwan**, klimmen de trap op naar de galerijen en drinken samen Arabische koffie.\n\nDamascus is een deel van mijn achtergrond, en de meeste mensen zullen zo'n huis nooit bezoeken. Ik wilde ze er welkom heten, zoals een Damasceense familie haar gasten ontvangt. Ik deed het onderzoek, bedacht het concept en ontwierp elke ruimte en interactie. Ik bouwde de wereld in **Unity**, waarbij ik Claude Code en Google's Antigravity gebruikte voor de codeertaken en Meshy voor een deel van de objecten.",
-  challenge: "Een erfgoedplek werkt in VR alleen als die **rustig, echt en bewoond** voelt, niet als een museumdiorama. De wereld moest bezoekers ook iets over Damascus vertellen zonder muren vol tekst, een groep vrienden iets geven om samen te doen, en soepel draaien op een **losse Quest 3-headset** met een strikt framebudget.",
-  solution: "- **Klein maar rijk:** ik koos voor de binnenplaats en de liwan en schrapte de gang bij de ingang en de ontvangstzaal die ik eerst had gepland, zodat de ruimtes waar mensen echt tijd doorbrengen goed konden worden\n- **Eén interactief moment:** de wereld is grotendeels rustig, op een gedeelde **Arabische koffieset** na: pak de dallah op, schenk in de kopjes, neem een slok, mors en deel dadels, want koffie schenken is het hart van de Damasceense gastvrijheid\n- **Een welkomstgids in plaats van bordjes:** een gidsboek van 8 spreads op een lessenaar vertelt over Damascus, het huis, de muziek en een lokaal verhaal, in een warme \"ahla wa sahla\"-toon\n- **Gedeelde sfeerknoppen:** één Dag/Nacht-knop en één Muziekknop (het Syrische volkslied Ta'i al-Fay) die de wereld voor iedereen in de ruimte veranderen\n- **Gebouwd voor de headset:** ik mat de frametijden op de Quest 3 en optimaliseerde stap voor stap: gebakken nachtlampen, één realtime zon of maan, lichtere objecten en gloei-effecten die uitgaan als je ze niet ziet",
-  impact: "A Damascene House is **gepubliceerd en live**. Het is mijn tweede complete VR-wereld, en persoonlijker dan de eerste. Ik leerde ontwerpen vanuit onderzoek en referentiebeelden, kiezen voor **één interactie die bijblijft** in plaats van veel kleine, en detail inruilen voor comfort als de headset de grenzen bepaalt.\n\nVooral doet het wat ik het liefst doe: een idee omzetten in een plek waar mensen van genieten, gemaakt om mensen uit andere culturen welkom te laten voelen.",
-  galleryTitles: {
-    courtyardDay: "Binnenplaats overdag",
-    liwanDay: "De liwan",
-    liwanEvening: "De liwan in de avond",
-    courtyardNight: "Binnenplaats bij nacht",
-    coffeePour: "Arabische koffie inschenken",
-    coffeeSetNight: "Koffieset bij nacht",
-    guideBook: "Welkomstgids",
-  },
-},
+    damascene: {
+      title: "A Damascene House",
+      subtitle: "Een sociaal VR-bezoek aan een traditioneel Damasceens huis met binnenplaats",
+      role: "Concept, onderzoek, wereld- en interactieontwerp",
+      client: "Eigen initiatief · Altspace",
+      primaryActionLabel: "Bezoek de wereld op Altspace",
+      description: "A Damascene House is een **live sociale VR-wereld** op Altspace, waar vrienden samen een traditioneel Damasceens huis bezoeken. Zo'n huis kijkt naar binnen: kale muren aan de straatkant, en alle schoonheid rond een open binnenplaats met een fontein, planten en gestreepte ablaq-steen. Bezoekers lopen over de binnenplaats, zitten in de schaduwrijke **liwan**, klimmen de trap op naar de galerijen en drinken samen Arabische koffie.\n\nDamascus is een deel van mijn achtergrond, en ik wilde bezoekers ontvangen zoals een Damasceense familie haar gasten ontvangt. Ik deed het onderzoek, bedacht het concept en ontwierp elke ruimte en interactie. Ik bouwde de wereld in **Unity**, waarbij ik Claude Code en Google's Antigravity gebruikte voor de codeertaken.",
+      challenge: "Syrië is de afgelopen 15 jaar vooral in het nieuws geweest door de oorlog. Veel mensen weten er weinig meer over dan het conflict, en velen zijn afgeschrikt om er ooit heen te gaan. Ik wilde een andere kant laten zien: de rust, de gastvrijheid en de schoonheid van een Damasceens huis.\n\nDaarom bouwde ik dit huis op Altspace, een sociaal VR-platform waar mensen elkaar online ontmoeten en samen dingen beleven. Bezoekers stappen vanuit huis een stukje Damascus binnen, leren over het huis en de stad, en krijgen misschien zin om het echte Damascus ooit te bezoeken. De uitdaging was om het **rustig, echt en bewoond** te laten voelen in plaats van als een museum, het verhaal te vertellen zonder muren vol tekst, en het soepel te laten draaien op een **losse Quest 3-headset**. Dat betekende low-poly modellen in plaats van topgraphics: met Meshy liet ik objecten genereren naar traditionele Damasceense meubels en voorwerpen, en ik hield alles licht genoeg zodat Altspace het zonder haperen kan draaien.",
+      solution: "- **Klein maar rijk:** ik koos voor de binnenplaats en de liwan en schrapte de gang bij de ingang en de ontvangstzaal die ik eerst had gepland, zodat de ruimtes waar mensen echt tijd doorbrengen goed konden worden\n- **Eén interactief moment:** de wereld is grotendeels rustig, op een gedeelde **Arabische koffieset** na: pak de dallah op, schenk in de kopjes, neem een slok, mors en deel dadels, want koffie schenken is het hart van de Damasceense gastvrijheid\n- **Een welkomstgids in plaats van bordjes:** een gidsboek van 8 spreads op een lessenaar vertelt over Damascus, het huis, de muziek en een lokaal verhaal, in een warme \"ahla wa sahla\"-toon\n- **Gedeelde sfeerknoppen:** één Dag/Nacht-knop en één Muziekknop (het Syrische volkslied Ta'i al-Fay) die de wereld voor iedereen in de ruimte veranderen\n- **Gebouwd voor de headset:** ik mat de frametijden op de Quest 3 en optimaliseerde stap voor stap: gebakken nachtlampen, één realtime zon of maan, lichtere objecten en gloei-effecten die uitgaan als je ze niet ziet",
+      impact: "A Damascene House is **gepubliceerd en live**. Het is mijn tweede complete VR-wereld, en persoonlijker dan de eerste. Ik leerde ontwerpen vanuit onderzoek en referentiebeelden, kiezen voor **één interactie die bijblijft** in plaats van veel kleine, en detail inruilen voor comfort als de headset de grenzen bepaalt.\n\nVooral doet het wat ik het liefst doe: een idee omzetten in een plek waar mensen van genieten, gemaakt om mensen uit andere culturen welkom te laten voelen.",
+      galleryTitles: {
+        courtyardDay: "Binnenplaats overdag",
+        liwanDay: "De liwan",
+        liwanEvening: "De liwan in de avond",
+        courtyardNight: "Binnenplaats bij nacht",
+        coffeePour: "Arabische koffie inschenken",
+        coffeeSetNight: "Koffieset bij nacht",
+        guideBook: "Welkomstgids",
+      },
+    },
     balconyX: {
       title: "Balcony X 2.0",
       subtitle: "Een sociale VR-wereld om samen video's te kijken, te spelen en te chillen",
@@ -769,11 +769,11 @@ damascene: {
       brandActivation: "Brand Activation",
     },
     slides: {
-damascene: {
-  title: "A Damascene House",
-  description: "Een sociaal VR-bezoek aan een traditioneel Damasceens huis.",
-  category: "Creatieve technologie",
-},
+      damascene: {
+        title: "A Damascene House",
+        description: "Een sociaal VR-bezoek aan een traditioneel Damasceens huis.",
+        category: "Creatieve technologie",
+      },
       balconyX: {
         title: "Balcony X 2.0",
         description: "Een sociale VR-wereld om samen te chillen.",
