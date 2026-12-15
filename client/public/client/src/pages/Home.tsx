@@ -212,6 +212,7 @@ export default function Home() {
   return (
     <Layout>
       <section 
+        id="home-hero"
         className="dark text-foreground relative min-h-[100svh] md:min-h-[90vh] flex items-center justify-center overflow-hidden -mt-[64px] md:-mt-[80px] pt-[calc(3rem+64px)] md:pt-[calc(5rem+80px)] pb-6 md:pb-32 touch-pan-y"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}

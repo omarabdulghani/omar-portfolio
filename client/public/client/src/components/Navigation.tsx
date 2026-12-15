@@ -13,6 +13,8 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Home page: true while the header still sits over the dark video hero.
+  const [overHomeHero, setOverHomeHero] = useState(true);
   const [menuTop, setMenuTop] = useState(72);
   const [location] = useLocation();
   const { effectiveTheme, toggleTheme, switchable } = useTheme();
@@ -40,10 +42,20 @@ export default function Navigation() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
+      const hero = document.getElementById("home-hero");
+      const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 80;
+      setOverHomeHero(!!hero && hero.getBoundingClientRect().bottom > navBottom);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    // Re-check after each page change too (the new page may start without scrolling).
+    const frame = requestAnimationFrame(handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [location]);
 
   useEffect(() => {
     const updateMenuTop = () => {
@@ -89,7 +101,8 @@ export default function Navigation() {
   
   // On the home page the header sits on the dark video hero, so it always uses
   // its dark look there; on other pages it follows the light/dark choice.
-  const forceDarkHeader = location === "/";
+  // Once the visitor scrolls past the hero, the header follows the theme again.
+  const forceDarkHeader = location === "/" && overHomeHero;
 
   // `dark:` styles reach only elements inside a `.dark` area, so the header's own
   // surface uses the dark values directly when it is forced dark.
