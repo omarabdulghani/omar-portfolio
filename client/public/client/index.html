@@ -3,9 +3,12 @@
 
   <head>
     <script>
-      // Apply the saved theme before first paint (no dark/light flash).
+      // Apply the theme before first paint (no dark/light flash):
+      // the visitor's saved choice, else the device's light/dark setting.
       try {
-        if (localStorage.getItem("portfolio_theme_choice") === "light") {
+        var saved = localStorage.getItem("portfolio_theme_choice");
+        var light = saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (light) {
           document.documentElement.classList.remove("dark");
           document.documentElement.style.colorScheme = "light";
         }
