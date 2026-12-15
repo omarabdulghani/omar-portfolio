@@ -265,10 +265,11 @@ export default function CaseStudyLayout({
       />
 
       {/* ───────── Hero ───────── */}
-      <header className="relative overflow-hidden">
+      <header className="relative">
+        {/* Glow starts at the very top of the page (behind the floating nav), so there is no visible edge */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(60%_60%_at_20%_0%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent)] rtl:bg-[radial-gradient(60%_60%_at_80%_0%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent)]"
+          className="pointer-events-none absolute inset-x-0 -top-16 h-[600px] md:-top-20 bg-[radial-gradient(60%_60%_at_20%_0%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent)] rtl:bg-[radial-gradient(60%_60%_at_80%_0%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent)]"
         />
         <div className="container relative pt-10 md:pt-16">
           <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
