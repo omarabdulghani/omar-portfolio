@@ -26,7 +26,7 @@ export default function Navigation() {
   const mobileLetsTalkRef = useRef<HTMLButtonElement>(null);
 
   const { filter: liquidGlassFilter, isSupported: isDesktopNavSupported } = useLiquidGlass(navRef, { blur: 2, chromaticAberration: 2, strength: 50, depth: 6, brightness: 1.1, saturate: 1.5 });
-  const { filter: mobileLiquidGlassFilter, isSupported: isMobileMenuSupported } = useLiquidGlass(mobileMenuRef, { blur: 2, chromaticAberration: 2, strength: 50, depth: 6, brightness: 1.1, saturate: 1.5 });
+  const { filter: mobileLiquidGlassFilter } = useLiquidGlass(mobileMenuRef, { blur: 2, chromaticAberration: 2, strength: 50, depth: 6, brightness: 1.1, saturate: 1.5 });
   const { filter: desktopLetsTalkLiquidGlassFilter, isSupported: isDesktopLetsTalkSupported } = useLiquidGlass(desktopLetsTalkRef, { blur: 2, chromaticAberration: 2, strength: 50, depth: 6, brightness: 1.1, saturate: 1.5 });
   const { filter: mobileLetsTalkLiquidGlassFilter, isSupported: isMobileLetsTalkSupported } = useLiquidGlass(mobileLetsTalkRef, { blur: 2, chromaticAberration: 2, strength: 50, depth: 6, brightness: 1.1, saturate: 1.5 });
 
@@ -104,20 +104,22 @@ export default function Navigation() {
   // Once the visitor scrolls past the hero, the header follows the theme again.
   const forceDarkHeader = location === "/" && overHomeHero;
 
-  // `dark:` styles reach only elements inside a `.dark` area, so the header's own
-  // surface uses the dark values directly when it is forced dark.
-  const darkOnly = (classes: string) =>
-    forceDarkHeader
-      ? classes.split(" ").filter((c) => !/^(bg|border)-(white|black)/.test(c)).map((c) => c.replace(/^dark:/, "")).join(" ")
-      : classes;
+  // `dark:` styles reach only elements inside a `.dark` area, so when the header is
+  // forced dark its own surface uses the dark values directly. These are written out
+  // in full so Tailwind generates them.
+  const glassSurfaceClasses = isDesktopNavSupported
+    ? forceDarkHeader
+      ? "bg-slate-950/40 border-white/5"
+      : "bg-white/90 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
+    : forceDarkHeader
+      ? "bg-slate-950/80 backdrop-blur-xl border-white/5"
+      : "bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-black/10 dark:border-white/5";
 
-  const glassSurfaceClasses = darkOnly(isDesktopNavSupported
-    ? "bg-white/90 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
-    : "bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-black/10 dark:border-white/5");
-
-  const mobileGlassSurfaceClasses = darkOnly(isMobileMenuSupported
-    ? "bg-white/80 dark:bg-slate-950/80 border-black/10 dark:border-white/5"
-    : "bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-black/10 dark:border-white/5");
+  // The full-screen phone menu needs a near-solid panel so the page behind
+  // never shows through the menu items (on every phone and browser).
+  const mobileGlassSurfaceClasses = forceDarkHeader
+    ? "bg-slate-950/95 backdrop-blur-2xl border-white/5"
+    : "bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-black/10 dark:border-white/5";
 
   const desktopLetsTalkGlassClasses = isDesktopLetsTalkSupported ? "bg-primary/90 hover:bg-primary dark:bg-primary/50 dark:hover:bg-primary/60" : "bg-primary/90 hover:bg-primary dark:bg-primary/70 dark:hover:bg-primary/80 backdrop-blur-md";
   const mobileLetsTalkGlassClasses = isMobileLetsTalkSupported ? "bg-primary/90 hover:bg-primary dark:bg-primary/50 dark:hover:bg-primary/60" : "bg-primary/90 hover:bg-primary dark:bg-primary/70 dark:hover:bg-primary/80 backdrop-blur-md";
@@ -138,10 +140,11 @@ export default function Navigation() {
           "fixed top-4 left-4 right-4 md:left-6 md:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[90%] max-w-7xl z-50 transition-all duration-300 rounded-full border px-4 md:px-5 lg:px-6",
           scrolled ? `py-2 shadow-lg ${glassSurfaceClasses}` : `py-4 ${glassSurfaceClasses}`
         )}
-        style={{
-          backdropFilter: liquidGlassFilter || "none",
-          WebkitBackdropFilter: liquidGlassFilter || "none",
-        }}
+        style={
+          liquidGlassFilter
+            ? { backdropFilter: liquidGlassFilter, WebkitBackdropFilter: liquidGlassFilter }
+            : undefined
+        }
       >
         <div className="flex items-center justify-between">
           <Link href="/">
@@ -326,8 +329,9 @@ export default function Navigation() {
             className={`fixed inset-x-0 bottom-0 z-40 md:hidden text-foreground ${forceDarkHeader ? "dark" : ""} ${mobileGlassSurfaceClasses}`}
             style={{
               top: "0px",
-              backdropFilter: mobileLiquidGlassFilter || "none",
-              WebkitBackdropFilter: mobileLiquidGlassFilter || "none",
+              ...(mobileLiquidGlassFilter
+                ? { backdropFilter: mobileLiquidGlassFilter, WebkitBackdropFilter: mobileLiquidGlassFilter }
+                : {}),
             }}
             onWheel={() => setIsOpen(false)}
             onTouchMove={() => setIsOpen(false)}
