@@ -87,13 +87,24 @@ export default function Navigation() {
     { name: messages.nav.contact, href: "/contact" },
   ];
   
-  const glassSurfaceClasses = isDesktopNavSupported
-    ? "bg-white/90 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
-    : "bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-black/10 dark:border-white/5";
+  // On the home page the header sits on the dark video hero, so it always uses
+  // its dark look there; on other pages it follows the light/dark choice.
+  const forceDarkHeader = location === "/";
 
-  const mobileGlassSurfaceClasses = isMobileMenuSupported
+  // `dark:` styles reach only elements inside a `.dark` area, so the header's own
+  // surface uses the dark values directly when it is forced dark.
+  const darkOnly = (classes: string) =>
+    forceDarkHeader
+      ? classes.split(" ").filter((c) => !/^(bg|border)-(white|black)/.test(c)).map((c) => c.replace(/^dark:/, "")).join(" ")
+      : classes;
+
+  const glassSurfaceClasses = darkOnly(isDesktopNavSupported
+    ? "bg-white/90 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
+    : "bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-black/10 dark:border-white/5");
+
+  const mobileGlassSurfaceClasses = darkOnly(isMobileMenuSupported
     ? "bg-white/80 dark:bg-slate-950/80 border-black/10 dark:border-white/5"
-    : "bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-black/10 dark:border-white/5";
+    : "bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-black/10 dark:border-white/5");
 
   const desktopLetsTalkGlassClasses = isDesktopLetsTalkSupported ? "bg-primary/90 hover:bg-primary dark:bg-primary/50 dark:hover:bg-primary/60" : "bg-primary/90 hover:bg-primary dark:bg-primary/70 dark:hover:bg-primary/80 backdrop-blur-md";
   const mobileLetsTalkGlassClasses = isMobileLetsTalkSupported ? "bg-primary/90 hover:bg-primary dark:bg-primary/50 dark:hover:bg-primary/60" : "bg-primary/90 hover:bg-primary dark:bg-primary/70 dark:hover:bg-primary/80 backdrop-blur-md";
@@ -110,7 +121,8 @@ export default function Navigation() {
       <nav
         ref={navRef}
         className={cn(
-          "fixed top-4 left-4 right-4 md:left-6 md:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[90%] max-w-7xl z-50 transition-all duration-300 rounded-full border border-black/10 dark:border-white/5 px-4 md:px-5 lg:px-6",
+          forceDarkHeader && "dark",
+          "fixed top-4 left-4 right-4 md:left-6 md:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[90%] max-w-7xl z-50 transition-all duration-300 rounded-full border px-4 md:px-5 lg:px-6",
           scrolled ? `py-2 shadow-lg ${glassSurfaceClasses}` : `py-4 ${glassSurfaceClasses}`
         )}
         style={{
@@ -298,7 +310,7 @@ export default function Navigation() {
         createPortal(
           <div
             ref={mobileMenuRef}
-            className={`fixed inset-x-0 bottom-0 z-40 md:hidden ${mobileGlassSurfaceClasses}`}
+            className={`fixed inset-x-0 bottom-0 z-40 md:hidden text-foreground ${forceDarkHeader ? "dark" : ""} ${mobileGlassSurfaceClasses}`}
             style={{
               top: "0px",
               backdropFilter: mobileLiquidGlassFilter || "none",
