@@ -9,8 +9,10 @@ import { useLanguage } from "@/lib/i18n";
 import { useEffect, useState, useRef } from "react";
 import { useProjects } from "@/hooks/useProjects";
 import { useLiquidGlass } from "@/hooks/useLiquidGlass";
+import { useLightModeReady } from "@/contexts/ThemeContext";
 
 export default function Home() {
+  useLightModeReady();
   const { language, messages } = useLanguage();
   const isAr = language === "ar";
   const cvResumeHref = "/Omar_Abdulghani_CV.pdf";
@@ -212,7 +214,7 @@ export default function Home() {
   return (
     <Layout>
       <section 
-        className="relative min-h-[100svh] md:min-h-[90vh] flex items-center justify-center overflow-hidden -mt-[64px] md:-mt-[80px] pt-[calc(3rem+64px)] md:pt-[calc(5rem+80px)] pb-6 md:pb-32 touch-pan-y"
+        className="dark text-foreground relative min-h-[100svh] md:min-h-[90vh] flex items-center justify-center overflow-hidden -mt-[64px] md:-mt-[80px] pt-[calc(3rem+64px)] md:pt-[calc(5rem+80px)] pb-6 md:pb-32 touch-pan-y"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}

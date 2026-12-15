@@ -88,7 +88,7 @@ export default function Navigation() {
   ];
   
   const glassSurfaceClasses = isDesktopNavSupported
-    ? "bg-white/70 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
+    ? "bg-white/90 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
     : "bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-black/10 dark:border-white/5";
 
   const mobileGlassSurfaceClasses = isMobileMenuSupported
