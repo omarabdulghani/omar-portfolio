@@ -444,7 +444,7 @@ export const nl: LocaleMessages = {
       onThisPage: "Op deze pagina",
       nextProject: "Volgend project",
       ctaTitle: "Spreekt dit je aan?",
-      ctaText: "Ik sta open voor nieuwe functies en projecten. Laten we bespreken wat ik voor jouw team kan bouwen.",
+      ctaText: "Ik sta open voor nieuwe functies en projecten. Laten we bespreken wat ik voor jouw team of bedrijf kan bouwen.",
       desktopExperience: "Desktopervaring",
       mobileExperience: "Mobiele ervaring",
       gallerySections: {

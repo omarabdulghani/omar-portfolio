@@ -540,7 +540,7 @@ export const ar: LocaleMessages = {
       onThisPage: "في هذه الصفحة",
       nextProject: "المشروع التالي",
       ctaTitle: "هل أعجبك ما رأيت؟",
-      ctaText: "أنا منفتح على أدوار ومشاريع جديدة. لنتحدث عمّا يمكنني بناؤه لفريقك.",
+      ctaText: "أنا منفتح على أدوار ومشاريع جديدة. لنتحدث عمّا يمكنني بناؤه لفريقك أو لعملك.",
       desktopExperience: "معرض صور سطح المكتب",
       mobileExperience: "معرض صور الهواتف",
       gallerySections: {

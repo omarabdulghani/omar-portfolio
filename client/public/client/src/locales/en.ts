@@ -442,7 +442,7 @@ export const en: LocaleMessages = {
       onThisPage: "On this page",
       nextProject: "Next project",
       ctaTitle: "Like what you see?",
-      ctaText: "I'm open to new roles and projects. Let's talk about what I can build for your team.",
+      ctaText: "I'm open to new roles and projects. Let's talk about what I can build for your team or business.",
       desktopExperience: "Desktop Experience",
       mobileExperience: "Mobile Experience",
       gallerySections: {
