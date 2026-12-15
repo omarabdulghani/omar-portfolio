@@ -315,6 +315,7 @@ export interface LocaleMessages {
     projects: {
       balconyX: { description: string };
       damascene: { description: string };
+      lindehof: { description: string };
       theraNeckEcommerce: { description: string };
       moesTuinen: { description: string };
       amstelhofConnect: { description: string };
@@ -369,6 +370,10 @@ export interface LocaleMessages {
       worldDesign: string;
       culturalHeritage: string;
       interactionDesign: string;
+      aiAssistant: string;
+      multilingual: string;
+      guardrails: string;
+      conversationDesign: string;
     };
   };
   projectDetails: {
@@ -391,6 +396,12 @@ export interface LocaleMessages {
       coreEngineeringMetrics?: string;
       viewGithubRepo?: string;
       viewAdobeXdPrototype?: string;
+      onThisPage?: string;
+      nextProject?: string;
+      ctaTitle?: string;
+      ctaText?: string;
+      desktopExperience?: string;
+      mobileExperience?: string;
       gallerySections: {
         videos: string;
         images: string;
@@ -557,6 +568,25 @@ export interface LocaleMessages {
         exportResearch: string;
         exportPlan: string;
         financialExportPlan: string;
+      };
+    };
+    lindehof: {
+      title: string;
+      subtitle: string;
+      role: string;
+      client: string;
+      primaryActionLabel: string;
+      description: string;
+      challenge: string;
+      solution: string;
+      impact: string;
+      galleryTitles: {
+        chatEn: string;
+        chatNl: string;
+        chatAr: string;
+        guardrail: string;
+        mobile: string;
+        home: string;
       };
     };
     damascene: {

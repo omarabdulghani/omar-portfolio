@@ -130,6 +130,8 @@ type ProjectGalleryProps = {
     documents: string;
   };
   thumbnailOrientation?: "landscape" | "portrait";
+  /** 2 (default) or 3 columns on large screens. */
+  columns?: 2 | 3;
 };
 
 export type ProjectGalleryHandle = {
@@ -137,7 +139,7 @@ export type ProjectGalleryHandle = {
 };
 
 const ProjectGallery = forwardRef<ProjectGalleryHandle, ProjectGalleryProps>(function ProjectGallery(
-  { items, fallbackPoster, sectionLabels, thumbnailOrientation = "landscape" },
+  { items, fallbackPoster, sectionLabels, thumbnailOrientation = "landscape", columns = 2 },
   ref
 ) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -534,12 +536,17 @@ const ProjectGallery = forwardRef<ProjectGalleryHandle, ProjectGalleryProps>(fun
     openMediaByIndex(itemIndex);
   };
 
+  const gridClass =
+    columns === 3
+      ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      : "grid grid-cols-1 md:grid-cols-2 gap-6";
+
   const renderMediaCard = (item: NormalizedMedia) => (
     <button
       key={item.id}
       type="button"
       onClick={() => openItem(item)}
-      className="group rounded-xl overflow-hidden border border-white/10 bg-card/35 hover:border-primary/40 transition-colors text-left"
+      className="group rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-card/35 hover:border-primary/40 transition-colors text-left"
     >
       <div className={`w-full overflow-hidden bg-background/20 ${thumbnailOrientation === "portrait" ? "aspect-[9/16] h-auto" : "h-56"}`}>
         {item.type === "video" ? (
@@ -593,7 +600,7 @@ const ProjectGallery = forwardRef<ProjectGalleryHandle, ProjectGalleryProps>(fun
           )
         )}
       </div>
-      <div className="border-t border-white/10 px-3 py-2">
+      <div className="border-t border-black/10 dark:border-white/10 px-3 py-2">
         <p className="text-sm font-medium text-foreground line-clamp-2">{item.title}</p>
       </div>
     </button>
@@ -605,7 +612,7 @@ const ProjectGallery = forwardRef<ProjectGalleryHandle, ProjectGalleryProps>(fun
         {groupedMedia.videos.length > 0 ? (
           <section className="space-y-3">
             <h3 className="text-lg font-heading font-semibold">{sectionLabels?.videos ?? "Videos"}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className={gridClass}>
               {groupedMedia.videos.map(renderMediaCard)}
             </div>
           </section>
@@ -614,7 +621,7 @@ const ProjectGallery = forwardRef<ProjectGalleryHandle, ProjectGalleryProps>(fun
         {groupedMedia.images.length > 0 ? (
           <section className="space-y-3">
             <h3 className="text-lg font-heading font-semibold">{sectionLabels?.images ?? "Images"}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className={gridClass}>
               {groupedMedia.images.map(renderMediaCard)}
             </div>
           </section>
@@ -623,7 +630,7 @@ const ProjectGallery = forwardRef<ProjectGalleryHandle, ProjectGalleryProps>(fun
         {groupedMedia.documents.length > 0 ? (
           <section className="space-y-3">
             <h3 className="text-lg font-heading font-semibold">{sectionLabels?.documents ?? "Documents"}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className={gridClass}>
               {groupedMedia.documents.map(renderMediaCard)}
             </div>
           </section>

@@ -1,18 +1,13 @@
 import Layout from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, ExternalLink, Play } from "lucide-react";
-import { Link, useLocation, useRoute } from "wouter";
+import { useLocation, useRoute } from "wouter";
 import { useEffect, useRef } from "react";
-import ProjectGallery, {
-  type ProjectGalleryHandle,
-  type ProjectGalleryMedia,
-} from "@/components/ProjectGallery";
-import DeviceMockup from "@/components/DeviceMockup";
+import { type ProjectGalleryHandle } from "@/components/ProjectGallery";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
 import { useProjects } from "@/hooks/useProjects";
 import NotFound from "./NotFound";
+import CaseStudyLayout from "@/components/CaseStudyLayout";
+import { useLightModeReady } from "@/contexts/ThemeContext";
 
 // This would typically come from a data file or API
 const projectsData: Record<string, any> = {
@@ -379,13 +374,16 @@ const projectsData: Record<string, any> = {
       {
         src: "/images/pphe-hotel-group gallery/pphe-hotel-group-logo.png",
         href: "https://www.pphe.com/",
-        alt: "PPHE Hotel Group logo"
+        alt: "PPHE Hotel Group logo",
+        // White-only logo: shown black on the light theme.
+        lightModeClass: "brightness-0 dark:brightness-100"
       },
       {
         src: "/images/pphe-hotel-group gallery/artotel-logo-png_seeklogo-342919.png",
         href: "https://artotel.com",
         alt: "art'otel logo",
-        logoClass: "h-14 scale-110 ml-2"
+        logoClass: "h-14 scale-110 ms-2",
+        lightModeClass: "brightness-0 dark:brightness-100"
       }
     ],
     role: "Digital Marketing and Web Development Coordinator Intern",
@@ -557,6 +555,36 @@ const projectsData: Record<string, any> = {
         alt: "Financial Export Plan (Excel File)",
         title: "Financial Export Plan (Excel File)"
       }
+    ]
+  },
+  "lindehof-ai-assistant": {
+    title: "Lindehof AI Assistant",
+    subtitle: "A Multilingual AI Assistant for a Small Business Website (Live Demo)",
+    year: "2026",
+    client: "Self-Initiated · Demo for a Fictional Club",
+    overviewLinkHref: "https://lindehof-ai-faq-demo.vercel.app",
+    overviewLinkLabel: "lindehof-ai-faq-demo.vercel.app",
+    primaryActionLabel: "Try the Live Demo",
+    primaryActionHref: "https://lindehof-ai-faq-demo.vercel.app",
+    role: "Concept, UX & Conversation Design, AI Setup",
+    description:
+      "Lindehof Family Sports is a **fictional** family sports club in Amstelveen, and its website is a **live demo** of a service I offer: small AI setups for small businesses. Visitors can ask the club's assistant about opening hours, prices, classes or the free trial in **English, Dutch or Arabic**, and get a short answer in their own language.\n\nAmstelveen is home to many international families, and small businesses rarely have staff who can answer in every language. I designed the site and the chat experience, set up the club's FAQ and the assistant's rules, and built it with Claude Code and Google's Antigravity for coding-related tasks, with Google's **Gemini** as the AI model.",
+    challenge:
+      "An AI assistant on a business website is only useful if people can **trust what it says**. A wrong price, an invented policy or medical advice from a sports club would do more harm than having no assistant at all.\n\nIt also had to feel natural in three languages, including Arabic written **right to left**, keep the API key and costs safe on a free tier, and work well on a phone.",
+    solution:
+      "- **Answers only from the club's own information:** the assistant gets the club's FAQ as its only source, so it answers about hours, prices and classes, and says so when something isn't covered instead of guessing\n- **Clear rules (guardrails):** no invented prices or policies, no medical advice, no personal data, and it refuses attempts to change its role; answers stay short and plain\n- **Three languages, one experience:** a language switch for English, Dutch and Arabic with a full right-to-left layout for Arabic, the visitor's choice remembered, and suggested questions in each language\n- **Safe by design:** the API key stays on the server, message length and history are capped, there is a simple rate limit per visitor, and a friendly \"busy, try again\" message appears in the visitor's language when the free quota runs out\n- **Fast answers:** I compared Gemini models and chose Flash-Lite, which answers in about a second; the larger model was too slow and often overloaded on the free tier\n- **Tested like a client project:** price questions, a sauna the club doesn't have (correctly \"no\"), a prompt-injection attempt (refused) and a medical question (no advice, refers to a doctor), across all three languages",
+    impact:
+      "The assistant is **live**, and anyone can try it. It turns a service idea into something a small business owner can click and test in seconds, which says more than a pitch.\n\nIt taught me that the real work in an AI product is not the model but the **rules around it**: what it may answer, what it must refuse, how it fails politely, and how it keeps costs and data safe. For a real business I would swap in their own checked FAQ, add a privacy note and use a paid key with a spending limit.",
+    tags: ["AI Assistant", "Multilingual (EN/NL/AR)", "Guardrails", "Conversation Design"],
+    tools: ["Google Gemini (Flash-Lite)", "JavaScript", "HTML & CSS", "Vercel Serverless Functions", "Claude Code", "Google Antigravity"],
+    image: "/images/lindehof-gallery/hero.jpg",
+    gallery: [
+      { src: "/images/lindehof-gallery/chat-en.jpg", title: "Answering a Price Question" },
+      { src: "/images/lindehof-gallery/chat-nl.jpg", title: "Answering in Dutch" },
+      { src: "/images/lindehof-gallery/chat-ar.jpg", title: "Arabic, Right to Left" },
+      { src: "/images/lindehof-gallery/guardrail-en.jpg", title: "Refusing a Role Change" },
+      { src: "/images/lindehof-gallery/mobile-en.jpg", title: "On a Phone" },
+      { src: "/images/lindehof-gallery/home-en.jpg", title: "The Club Website" }
     ]
   },
   "damascene-house": {
@@ -779,21 +807,10 @@ export default function ProjectDetail() {
   const isBeexExportStrategy = projectId === "beex-export-strategy";
   const isBalconyX = projectId === "balcony-x";
   const isDamascene = projectId === "damascene-house";
+  const isLindehof = projectId === "lindehof-ai-assistant";
   const isMoonlit = projectId === "moonlit-firefly-bloom";
-  const hasLocalizedProjectCopy =
-    isTheraNeckEcommerce ||
-    isMoesTuinen ||
-    isAmstelhofConnect ||
-    isPatronApp ||
-    isPpheHotel ||
-    isProDetailing ||
-    isHallenCity ||
-    isBurningManCampaign ||
-    isStreamingEmotionsValuePlan ||
-    isBeexExportStrategy ||
-    isBalconyX ||
-    isDamascene ||
-    isMoonlit;
+  // Project pages use the shared case-study layout, which supports light mode.
+  useLightModeReady();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -1089,6 +1106,39 @@ export default function ProjectDetail() {
           };
         }),
       }
+    : isLindehof
+    ? {
+        ...project,
+        title: messages.projectDetails.lindehof.title,
+        subtitle: messages.projectDetails.lindehof.subtitle,
+        role: messages.projectDetails.lindehof.role,
+        client: messages.projectDetails.lindehof.client,
+        primaryActionLabel: messages.projectDetails.lindehof.primaryActionLabel,
+        description: messages.projectDetails.lindehof.description,
+        challenge: messages.projectDetails.lindehof.challenge,
+        solution: messages.projectDetails.lindehof.solution,
+        impact: messages.projectDetails.lindehof.impact,
+        gallery: project.gallery?.map((item: any) => {
+          if (!item || typeof item === "string") return item;
+
+          const translatedTitles: Record<string, string | undefined> = {
+            "Answering a Price Question": messages.projectDetails.lindehof.galleryTitles?.chatEn,
+            "Answering in Dutch": messages.projectDetails.lindehof.galleryTitles?.chatNl,
+            "Arabic, Right to Left": messages.projectDetails.lindehof.galleryTitles?.chatAr,
+            "Refusing a Role Change": messages.projectDetails.lindehof.galleryTitles?.guardrail,
+            "On a Phone": messages.projectDetails.lindehof.galleryTitles?.mobile,
+            "The Club Website": messages.projectDetails.lindehof.galleryTitles?.home,
+          };
+
+          const nextTitle = item.title ? translatedTitles[item.title] ?? item.title : item.title;
+
+          return {
+            ...item,
+            title: nextTitle,
+            alt: nextTitle ?? item.alt,
+          };
+        }),
+      }
     : isDamascene
     ? {
         ...project,
@@ -1183,452 +1233,31 @@ export default function ProjectDetail() {
     }
   }
 
+  const common = messages.projectDetails.common;
+  const currentIndex = baseProjects.findIndex((item) => item.id === projectId);
+  const next = currentIndex >= 0 && baseProjects.length > 1 ? baseProjects[(currentIndex + 1) % baseProjects.length] : undefined;
   return (
     <Layout>
-      {/* Hero Banner */}
-      <div className="relative h-[60vh] min-h-[400px] w-full overflow-hidden">
-        <div className="absolute inset-0 bg-black/60 z-10" />
-        <img 
-          src={localizedProject.image} 
-          alt={localizedProject.title} 
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 z-20 container flex flex-col justify-end pb-16">
-          <Link href="/portfolio">
-            <a
-              className="inline-flex items-center text-white/80 hover:text-primary mb-6 transition-colors"
-              onClick={() => trackEvent("nav_click", { location: "project_detail_hero", destination: "/portfolio" })}
-            >
-              <ArrowLeft className={`h-4 w-4 ${isAr ? "rotate-180 ml-2" : "mr-2"}`} /> {hasLocalizedProjectCopy ? messages.projectDetails.common.backToPortfolio : "Back to Portfolio"}
-            </a>
-          </Link>
-          <div className="flex flex-wrap gap-3 mb-4">
-            {localizedProject.tags.map((tag: string) => (
-              <Badge key={tag} className="bg-white/90 text-black hover:bg-white border-transparent">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          <h1 className="text-4xl md:text-6xl font-heading font-bold text-white mb-2">
-            {localizedProject.title}
-          </h1>
-          <p className="text-xl md:text-2xl text-white/80 font-light">
-            {localizedProject.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div className="container py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Main Content */}
-          <div className="order-2 lg:order-1 lg:col-span-2 space-y-12">
-            <div>
-              <h2 className="text-2xl font-heading font-bold mb-4">{hasLocalizedProjectCopy ? messages.projectDetails.common.overview : "Overview"}</h2>
-              <div className="text-lg text-muted-foreground leading-relaxed space-y-4">
-                {renderRichText(localizedProject.description)}
-              </div>
-              {localizedProject.overviewLinkHref ? (
-                <a
-                  href={localizedProject.overviewLinkHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-base font-medium text-primary hover:text-primary/80"
-                  onClick={() =>
-                    trackEvent("external_link_click", {
-                      location: "project_overview",
-                      project_id: projectId ?? null,
-                    })
-                  }
-                >
-                  <span>{localizedProject.overviewLinkLabel || localizedProject.overviewLinkHref}</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              ) : null}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-card/50 p-6 rounded-xl border border-white/5">
-                <h3 className="text-xl font-bold mb-3 text-primary">{hasLocalizedProjectCopy ? messages.projectDetails.common.challenge : "The Challenge"}</h3>
-                <div className="text-muted-foreground space-y-4">
-                  {renderRichText(localizedProject.challenge)}
-                </div>
-              </div>
-              <div className="flex flex-col gap-8 h-full min-h-0">
-                <div className="bg-card/50 p-6 rounded-xl border border-white/5">
-                  <h3 className="text-xl font-bold mb-3 text-primary">{hasLocalizedProjectCopy ? messages.projectDetails.common.solution : "The Solution"}</h3>
-                  <div className="text-muted-foreground space-y-4">
-                    {renderRichText(localizedProject.solution)}
-                  </div>
-                </div>
-
-                {localizedProject.solutionAsideImage ? (
-                  <div className="bg-card/50 rounded-xl border border-white/5 overflow-hidden flex-1 min-h-0">
-                    <img
-                      src={localizedProject.solutionAsideImage}
-                      alt={`${localizedProject.title} solution highlight`}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                ) : null}
-              </div>
-            </div>
-
-            {Array.isArray(localizedProject.solutionSections) && localizedProject.solutionSections.length > 0 ? (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-heading font-bold">
-                  {hasLocalizedProjectCopy ? messages.projectDetails.common.solutionBreakdown : "Solution Breakdown"}
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {localizedProject.solutionSections.map(
-                    (section: { title: string; body: string }, index: number) => (
-                      <div
-                        key={`${section.title}-${index}`}
-                        className="bg-card/40 p-6 rounded-xl border border-white/10"
-                      >
-                        <h3 className="text-lg font-bold mb-3">{section.title}</h3>
-                        <div className="text-muted-foreground leading-relaxed space-y-4">
-                          {renderRichText(section.body)}
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-              </div>
-            ) : null}
-
-            <div>
-              <h2 className="text-2xl font-heading font-bold mb-4">{hasLocalizedProjectCopy ? messages.projectDetails.common.impactResults : "Impact & Results"}</h2>
-              <div className="text-lg text-muted-foreground leading-relaxed space-y-4">
-                {renderRichText(localizedProject.impact)}
-              </div>
-            </div>
-
-            {localizedProject.ethics ? (
-              <div>
-                <h2 className="text-2xl font-heading font-bold mb-4">
-                  {hasLocalizedProjectCopy 
-                    ? messages.projectDetails.common.ethics 
-                    : "Ethical Engineering & Compliance"}
-                </h2>
-                <div className="text-lg text-muted-foreground leading-relaxed space-y-4">
-                  {renderRichText(localizedProject.ethics)}
-                </div>
-              </div>
-            ) : null}
-
-            {project.deviceMockups ? (
-              <div className="space-y-16">
-                {project.deviceMockups.map((mockup: any, index: number) => (
-                  <div key={index} className="space-y-6">
-                    <h2 className="text-2xl font-heading font-bold">
-                      {mockup.title || (hasLocalizedProjectCopy ? messages.projectDetails.common.prototypePreview : "Prototype Preview")}
-                    </h2>
-                    <DeviceMockup
-                      type={mockup.type}
-                      mode={mockup.mode}
-                      orientation={mockup.orientation}
-                      images={mockup.images}
-                      iframeSrc={mockup.iframeSrc}
-                      iframeTitle={mockup.iframeTitle}
-                      showArrows={mockup.showArrows}
-                      allowFullscreen={mockup.allowFullscreen}
-                      enableTilt={mockup.enableTilt}
-                      imageFit={mockup.imageFit}
-                      screenAspectRatio={mockup.screenAspectRatio}
-                      hideNotch={mockup.hideNotch}
-                      disableEmbeddedNavigation={mockup.disableEmbeddedNavigation}
-                      interactiveHref={mockup.interactiveHref}
-                      requireInteractionToggle={mockup.requireInteractionToggle}
-                      deferIframeUntilPlay={mockup.deferIframeUntilPlay}
-                      backClosesPrototype={mockup.backClosesPrototype}
-                      showExitNav={mockup.showExitNav}
-                      onExitToPortfolio={() => {
-                        trackEvent("cta_click", {
-                          location: "project_prototype",
-                          label: "back_to_portfolio",
-                          project_id: projectId ?? null,
-                        });
-                        setLocation("/portfolio/");
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-            ) : project.deviceMockup ? (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-heading font-bold">
-                  {hasLocalizedProjectCopy ? messages.projectDetails.common.prototypePreview : "Prototype Preview"}
-                </h2>
-                <DeviceMockup
-                  type={project.deviceMockup.type}
-                  mode={project.deviceMockup.mode}
-                  orientation={project.deviceMockup.orientation}
-                  images={project.deviceMockup.images}
-                  iframeSrc={project.deviceMockup.iframeSrc}
-                  iframeTitle={project.deviceMockup.iframeTitle}
-                  showArrows={project.deviceMockup.showArrows}
-                  allowFullscreen={project.deviceMockup.allowFullscreen}
-                  enableTilt={project.deviceMockup.enableTilt}
-                  imageFit={project.deviceMockup.imageFit}
-                  screenAspectRatio={project.deviceMockup.screenAspectRatio}
-                  hideNotch={project.deviceMockup.hideNotch}
-                  disableEmbeddedNavigation={project.deviceMockup.disableEmbeddedNavigation}
-                  interactiveHref={project.deviceMockup.interactiveHref}
-                  requireInteractionToggle={project.deviceMockup.requireInteractionToggle}
-                  deferIframeUntilPlay={project.deviceMockup.deferIframeUntilPlay}
-                  backClosesPrototype={project.deviceMockup.backClosesPrototype}
-                  showExitNav={project.deviceMockup.showExitNav}
-                  onExitToPortfolio={() => {
-                    trackEvent("cta_click", {
-                      location: "project_prototype",
-                      label: "back_to_portfolio",
-                      project_id: projectId ?? null,
-                    });
-                    setLocation("/portfolio/");
-                  }}
-                />
-              </div>
-            ) : null}
-
-            {/* Gallery */}
-            {/* Gallery */}
-            {localizedProject.gallery && localizedProject.gallery.length > 0 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-heading font-bold">{hasLocalizedProjectCopy ? messages.projectDetails.common.projectGallery : "Project Gallery"}</h2>
-                <ProjectGallery
-                  ref={galleryRef}
-                  items={localizedProject.gallery as ProjectGalleryMedia[]}
-                  fallbackPoster={localizedProject.image}
-                  sectionLabels={hasLocalizedProjectCopy ? messages.projectDetails.common.gallerySections : undefined}
-                />
-              </div>
-            )}
-
-            {localizedProject.galleryDesktop && localizedProject.galleryDesktop.length > 0 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-heading font-bold">{isAr ? "معرض صور سطح المكتب" : "Desktop Experience"}</h2>
-                <ProjectGallery
-                  items={localizedProject.galleryDesktop as ProjectGalleryMedia[]}
-                  fallbackPoster={localizedProject.image}
-                />
-              </div>
-            )}
-
-            {localizedProject.galleryMobile && localizedProject.galleryMobile.length > 0 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-heading font-bold">{isAr ? "معرض صور الهواتف" : "Mobile Experience"}</h2>
-                <ProjectGallery
-                  items={localizedProject.galleryMobile as ProjectGalleryMedia[]}
-                  fallbackPoster={localizedProject.image}
-                  thumbnailOrientation="portrait"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <div className="order-1 lg:order-2 space-y-8">
-            <div className="bg-card border border-white/10 rounded-xl p-6 space-y-6 sticky top-24">
-              <div>
-                <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1">
-                  {isTheraNeckEcommerce
-                    ? messages.projectDetails.common.website
-                    : (isMoonlit || isBalconyX)
-                    ? messages.projectDetails.common.project
-                    : hasLocalizedProjectCopy
-                    ? messages.projectDetails.common.client
-                    : "Client"}
-                </h3>
-                {localizedProject.clientLogos?.length ? (
-                  <div className="mt-2 mb-2 min-h-[48px] flex flex-wrap items-center gap-3">
-                    {localizedProject.clientLogos.map((logo: any, index: number) =>
-                      logo.href ? (
-                        <a
-                          key={`${logo.src}-${index}`}
-                          href={logo.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Visit ${logo.alt || "client"} website`}
-                          className="inline-flex items-center"
-                          onClick={() => trackEvent("external_link_click", { location: "project_client", project_id: projectId ?? null })}
-                        >
-                          <img
-                            src={logo.src}
-                            alt={logo.alt || "Client logo"}
-                            className={`${logo.logoClass || project.clientLogoClass || "h-10"} w-auto object-contain`}
-                          />
-                        </a>
-                      ) : (
-                        <img
-                          key={`${logo.src}-${index}`}
-                          src={logo.src}
-                          alt={logo.alt || "Client logo"}
-                          className={`${logo.logoClass || project.clientLogoClass || "h-10"} w-auto object-contain`}
-                        />
-                      )
-                    )}
-                  </div>
-                ) : localizedProject.clientLogo ? (
-                  <div className="mt-2 mb-2 min-h-[48px] flex items-center">
-                    {localizedProject.clientWebsite ? (
-                      <a
-                        href={localizedProject.clientWebsite}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Visit ${localizedProject.client} website`}
-                        className="inline-flex items-center"
-                        onClick={() => trackEvent("external_link_click", { location: "project_client", project_id: projectId ?? null })}
-                      >
-                        <>
-                          <img
-                            src={localizedProject.clientLogo}
-                            alt={`${localizedProject.client} logo`}
-                            className={`${localizedProject.clientLogoClass || "h-10"} w-auto object-contain ${
-                              localizedProject.clientLogoDark ? "dark:hidden" : ""
-                            }`}
-                          />
-                          {localizedProject.clientLogoDark ? (
-                            <img
-                              src={localizedProject.clientLogoDark}
-                              alt={`${localizedProject.client} logo`}
-                              className={`hidden ${localizedProject.clientLogoClass || "h-10"} w-auto object-contain dark:block`}
-                            />
-                          ) : null}
-                        </>
-                      </a>
-                    ) : (
-                        <>
-                          <img
-                            src={localizedProject.clientLogo}
-                            alt={`${localizedProject.client} logo`}
-                            className={`${localizedProject.clientLogoClass || "h-10"} w-auto object-contain ${
-                              localizedProject.clientLogoDark ? "dark:hidden" : ""
-                            }`}
-                          />
-                        {localizedProject.clientLogoDark ? (
-                          <img
-                            src={localizedProject.clientLogoDark}
-                            alt={`${localizedProject.client} logo`}
-                            className={`hidden ${localizedProject.clientLogoClass || "h-10"} w-auto object-contain dark:block`}
-                          />
-                        ) : null}
-                      </>
-                    )}
-                  </div>
-                ) : (
-                  <p className="text-lg font-bold">{localizedProject.client}</p>
-                )}
-              </div>
-              
-              <div>
-                <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1">{hasLocalizedProjectCopy ? messages.projectDetails.common.year : "Year"}</h3>
-                <p className="text-lg font-bold">{localizedProject.year}</p>
-              </div>
-              
-              <div>
-                <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1">{hasLocalizedProjectCopy ? messages.projectDetails.common.myRole : "My Role"}</h3>
-                <p className="text-lg font-bold">{localizedProject.role}</p>
-              </div>
-              
-              <div>
-                <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-2">{hasLocalizedProjectCopy ? messages.projectDetails.common.toolsUsed : "Tools Used"}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {localizedProject.tools.map((tool: string) => (
-                    <span key={tool} className="text-sm border border-white/10 px-2 py-1 rounded bg-secondary/50">
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {localizedProject.metrics && (
-                <div>
-                  <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-2">
-                    {hasLocalizedProjectCopy ? messages.projectDetails.common.coreEngineeringMetrics : "Core Engineering Metrics"}
-                  </h3>
-                  <ul className="space-y-1.5 border border-white/10 p-3 rounded bg-secondary/20">
-                    {localizedProject.metrics.map((metric: string) => (
-                      <li key={metric} className="text-sm text-foreground flex items-start gap-2">
-                        <span className="text-primary font-bold">›</span> {metric}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {(localizedProject.primaryActionHref || localizedProject.demoVideoSrc) ? (
-                <div className="pt-4 flex flex-col gap-3">
-                  {localizedProject.primaryActionHref ? (
-                    isPdfHref(localizedProject.primaryActionHref) ? (
-                      <Button
-                        className="w-full gap-2"
-                        onClick={() => {
-                          trackEvent("project_action_click", {
-                            location: "project_detail_sidebar",
-                            action: localizedProject.primaryActionLabel || "primary_action",
-                            project_id: projectId ?? null,
-                            type: "document",
-                          });
-                          galleryRef.current?.openBySrc(localizedProject.primaryActionHref, {
-                            title: localizedProject.primaryActionLabel || "Project Report",
-                          });
-                        }}
-                      >
-                        <ExternalLink size={18} /> {localizedProject.primaryActionLabel || "View Live Project"}
-                      </Button>
-                    ) : (
-                      <a
-                        href={localizedProject.primaryActionHref}
-                        target={localizedProject.primaryActionDownload ? undefined : "_blank"}
-                        rel={localizedProject.primaryActionDownload ? undefined : "noreferrer"}
-                        download={localizedProject.primaryActionDownload ? true : undefined}
-                        className="block w-full"
-                        onClick={() => trackEvent("project_action_click", {
-                          location: "project_detail_sidebar",
-                          action: localizedProject.primaryActionLabel || "primary_action",
-                          project_id: projectId ?? null,
-                          type: localizedProject.primaryActionDownload ? "download" : "external_link",
-                        })}
-                      >
-                        <Button className="w-full gap-2">
-                          <ExternalLink size={18} /> {localizedProject.primaryActionLabel || "View Live Project"}
-                        </Button>
-                      </a>
-                    )
-                  ) : null}
-
-                  {localizedProject.demoVideoSrc ? (
-                    <Button
-                      variant="outline"
-                      className="w-full gap-2"
-                      onClick={() => {
-                        const demoIsVideo = isVideoHref(localizedProject.demoVideoSrc);
-                        trackEvent("project_action_click", {
-                          location: "project_detail_sidebar",
-                          action: localizedProject.demoVideoLabel || "demo_media",
-                          project_id: projectId ?? null,
-                          type: demoIsVideo ? "video" : "document",
-                        });
-                        galleryRef.current?.openBySrc(localizedProject.demoVideoSrc, {
-                          alt: demoIsVideo
-                            ? `${localizedProject.title} demo video`
-                            : `${localizedProject.title} project report`,
-                          poster: demoIsVideo ? localizedProject.demoVideoPoster : undefined,
-                          title: localizedProject.demoVideoLabel || undefined,
-                        });
-                      }}
-                    >
-                      {isVideoHref(localizedProject.demoVideoSrc) ? <Play size={18} /> : <ExternalLink size={18} />}
-                      {localizedProject.demoVideoLabel || "Watch Demo Video"}
-                    </Button>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      </div>
+      <CaseStudyLayout
+        projectId={projectId ?? ""}
+        project={project}
+        p={localizedProject}
+        labels={common}
+        clientLabel={
+          (isTheraNeckEcommerce ? common.website : isMoonlit || isBalconyX ? common.project : common.client) ?? "Client"
+        }
+        backLabel={common.backToPortfolio}
+        letsTalkLabel={messages.nav.letsTalk}
+        galleryRef={galleryRef}
+        renderRichText={renderRichText}
+        isPdfHref={isPdfHref}
+        isVideoHref={isVideoHref}
+        nextProject={next ? { id: next.id, title: next.title, image: next.image, category: next.category } : undefined}
+        onExitToPortfolio={() => {
+          trackEvent("cta_click", { location: "project_prototype", label: "back_to_portfolio", project_id: projectId ?? null });
+          setLocation("/portfolio/");
+        }}
+      />
     </Layout>
   );
 }

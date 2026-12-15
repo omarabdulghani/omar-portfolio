@@ -317,6 +317,10 @@ export const nl: LocaleMessages = {
       webOptimizationUxUi: "Web-optimalisatie & UX/UI",
     },
     projects: {
+      lindehof: {
+        description:
+          "Een live demowebsite voor een fictieve sportclub met een AI-assistent die bezoekers antwoordt in het Engels, Nederlands en Arabisch, alleen op basis van de eigen FAQ van de club.",
+      },
       damascene: {
         description:
           "Een live sociale VR-wereld: een bezoek aan een traditioneel Damasceens huis met binnenplaats, fontein, gestreepte steen, een schaduwrijke liwan en een Arabische koffieset die je met vrienden kunt inschenken en delen.",
@@ -412,6 +416,10 @@ export const nl: LocaleMessages = {
       worldDesign: "Werelddesign",
       culturalHeritage: "Cultureel erfgoed",
       interactionDesign: "Interactieontwerp",
+      aiAssistant: "AI-assistent",
+      multilingual: "Meertalig (EN/NL/AR)",
+      guardrails: "Guardrails",
+      conversationDesign: "Gespreksontwerp",
     },
   },
   projectDetails: {
@@ -433,6 +441,12 @@ export const nl: LocaleMessages = {
       projectGallery: "Projectgalerij",
       viewGithubRepo: "Bekijk GitHub Repository",
       viewAdobeXdPrototype: "Bekijk Adobe XD Prototype",
+      onThisPage: "Op deze pagina",
+      nextProject: "Volgend project",
+      ctaTitle: "Spreekt dit je aan?",
+      ctaText: "Ik sta open voor nieuwe functies en projecten. Laten we bespreken wat ik voor jouw team kan bouwen.",
+      desktopExperience: "Desktopervaring",
+      mobileExperience: "Mobiele ervaring",
       gallerySections: {
         videos: "Video's",
         images: "Afbeeldingen",
@@ -650,6 +664,25 @@ export const nl: LocaleMessages = {
         exportResearch: "Exportonderzoek",
         exportPlan: "Exportplan",
         financialExportPlan: "Financieel exportplan (Excel-bestand)",
+      },
+    },
+    lindehof: {
+      title: "Lindehof AI-assistent",
+      subtitle: "Een meertalige AI-assistent voor de website van een klein bedrijf (live demo)",
+      role: "Concept, UX- en gespreksontwerp, AI-opzet",
+      client: "Eigen initiatief · Demo voor een fictieve club",
+      primaryActionLabel: "Probeer de live demo",
+      description: "Lindehof Family Sports is een **fictieve** familiesportclub in Amstelveen, en de website is een **live demo** van een dienst die ik aanbied: kleine AI-oplossingen voor kleine bedrijven. Bezoekers kunnen de assistent van de club vragen stellen over openingstijden, prijzen, lessen of de gratis proefles, in het **Engels, Nederlands of Arabisch**, en krijgen een kort antwoord in hun eigen taal.\n\nIn Amstelveen wonen veel internationale gezinnen, en kleine bedrijven hebben zelden personeel dat in elke taal kan antwoorden. Ik ontwierp de website en de chatervaring, zette de FAQ van de club en de regels van de assistent op, en bouwde het met Claude Code en Google's Antigravity voor programmeertaken, met **Gemini** van Google als AI-model.",
+      challenge: "Een AI-assistent op een bedrijfswebsite is alleen nuttig als mensen **kunnen vertrouwen wat hij zegt**. Een verkeerde prijs, een verzonnen regel of medisch advies van een sportclub doet meer kwaad dan helemaal geen assistent.\n\nDaarnaast moest hij natuurlijk aanvoelen in drie talen, inclusief Arabisch dat **van rechts naar links** wordt geschreven, de API-sleutel en de kosten veilig houden op een gratis abonnement, en goed werken op een telefoon.",
+      solution: "- **Antwoordt alleen op basis van de eigen informatie van de club:** de assistent krijgt de FAQ van de club als enige bron, dus hij antwoordt over openingstijden, prijzen en lessen en zegt het eerlijk als iets er niet in staat, in plaats van te gokken\n- **Duidelijke regels (guardrails):** geen verzonnen prijzen of regels, geen medisch advies, geen persoonsgegevens, en hij weigert pogingen om zijn rol te veranderen; antwoorden blijven kort en helder\n- **Drie talen, één ervaring:** een taalkeuze voor Engels, Nederlands en Arabisch met een volledige rechts-naar-links-opmaak voor Arabisch, de keuze van de bezoeker wordt onthouden, en voorbeeldvragen in elke taal\n- **Veilig ontworpen:** de API-sleutel blijft op de server, de lengte van berichten en de gespreksgeschiedenis zijn begrensd, er is een eenvoudige limiet per bezoeker, en een vriendelijke melding \"even druk, probeer het later opnieuw\" in de taal van de bezoeker als het gratis tegoed op is\n- **Snelle antwoorden:** ik vergeleek Gemini-modellen en koos Flash-Lite, dat in ongeveer een seconde antwoordt; het grotere model was te traag en vaak overbelast op het gratis abonnement\n- **Getest als een klantproject:** prijsvragen, een sauna die de club niet heeft (correct \"nee\"), een poging tot prompt-injectie (geweigerd) en een medische vraag (geen advies, verwijst naar een arts), in alle drie de talen",
+      impact: "De assistent is **live** en iedereen kan hem proberen. Het maakt van een idee voor een dienst iets wat een ondernemer binnen een paar seconden kan aanklikken en testen, en dat zegt meer dan een pitch.\n\nIk leerde dat het echte werk in een AI-product niet het model is, maar de **regels eromheen**: wat hij mag beantwoorden, wat hij moet weigeren, hoe hij netjes faalt, en hoe hij kosten en gegevens veilig houdt. Voor een echt bedrijf zou ik hun eigen, gecontroleerde FAQ gebruiken, een privacyverklaring toevoegen en een betaalde sleutel met een uitgavenlimiet gebruiken.",
+      galleryTitles: {
+        chatEn: "Antwoord op een prijsvraag",
+        chatNl: "Antwoord in het Nederlands",
+        chatAr: "Arabisch, van rechts naar links",
+        guardrail: "Weigert een rolwijziging",
+        mobile: "Op een telefoon",
+        home: "De website van de club",
       },
     },
     damascene: {

@@ -47,6 +47,16 @@ export function useProjects(): ProjectMetadata[] {
       tagValues: ["typescript", "engine-architecture", "ai-assisted", "product-design"]
     },
     {
+      id: "lindehof-ai-assistant",
+      title: messages.projectDetails.lindehof.title,
+      categoryValue: "software-engineering",
+      category: messages.portfolio.filters.softwareEngineering,
+      image: "/images/lindehof-gallery/card.jpg",
+      description: messages.portfolio.projects.lindehof.description,
+      tags: [messages.portfolio.tags.aiAssistant, messages.portfolio.tags.multilingual, messages.portfolio.tags.guardrails, messages.portfolio.tags.conversationDesign],
+      tagValues: ["ai-assistant", "multilingual", "guardrails", "conversation-design"]
+    },
+    {
       id: "patronapp",
       title: messages.projectDetails.patronApp?.title || "PatronApp",
       categoryValue: "ux-ui-product-design",

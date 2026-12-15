@@ -315,6 +315,10 @@ export const en: LocaleMessages = {
       webOptimizationUxUi: "Web Optimization & UX/UI",
     },
     projects: {
+      lindehof: {
+        description:
+          "A live demo website for a fictional sports club with an AI assistant that answers visitors in English, Dutch and Arabic, only from the club's own FAQ.",
+      },
       damascene: {
         description:
           "A live social VR visit to a traditional Damascus courtyard house: a fountain, striped stone, a shaded liwan, and an Arabic coffee set you can pour and share with friends.",
@@ -410,6 +414,10 @@ export const en: LocaleMessages = {
       worldDesign: "World Design",
       culturalHeritage: "Cultural Heritage",
       interactionDesign: "Interaction Design",
+      aiAssistant: "AI Assistant",
+      multilingual: "Multilingual (EN/NL/AR)",
+      guardrails: "Guardrails",
+      conversationDesign: "Conversation Design",
     },
   },
   projectDetails: {
@@ -431,6 +439,12 @@ export const en: LocaleMessages = {
       projectGallery: "Project Gallery",
       viewGithubRepo: "View GitHub Repository",
       viewAdobeXdPrototype: "View Adobe XD Prototype",
+      onThisPage: "On this page",
+      nextProject: "Next project",
+      ctaTitle: "Like what you see?",
+      ctaText: "I'm open to new roles and projects. Let's talk about what I can build for your team.",
+      desktopExperience: "Desktop Experience",
+      mobileExperience: "Mobile Experience",
       gallerySections: {
         videos: "Videos",
         images: "Images",
@@ -648,6 +662,25 @@ export const en: LocaleMessages = {
         exportResearch: "Export Research",
         exportPlan: "Export Plan",
         financialExportPlan: "Financial Export Plan (Excel File)",
+      },
+    },
+    lindehof: {
+      title: "Lindehof AI Assistant",
+      subtitle: "A Multilingual AI Assistant for a Small Business Website (Live Demo)",
+      role: "Concept, UX & Conversation Design, AI Setup",
+      client: "Self-Initiated · Demo for a Fictional Club",
+      primaryActionLabel: "Try the Live Demo",
+      description: "Lindehof Family Sports is a **fictional** family sports club in Amstelveen, and its website is a **live demo** of a service I offer: small AI setups for small businesses. Visitors can ask the club's assistant about opening hours, prices, classes or the free trial in **English, Dutch or Arabic**, and get a short answer in their own language.\n\nAmstelveen is home to many international families, and small businesses rarely have staff who can answer in every language. I designed the site and the chat experience, set up the club's FAQ and the assistant's rules, and built it with Claude Code and Google's Antigravity for coding-related tasks, with Google's **Gemini** as the AI model.",
+      challenge: "An AI assistant on a business website is only useful if people can **trust what it says**. A wrong price, an invented policy or medical advice from a sports club would do more harm than having no assistant at all.\n\nIt also had to feel natural in three languages, including Arabic written **right to left**, keep the API key and costs safe on a free tier, and work well on a phone.",
+      solution: "- **Answers only from the club's own information:** the assistant gets the club's FAQ as its only source, so it answers about hours, prices and classes, and says so when something isn't covered instead of guessing\n- **Clear rules (guardrails):** no invented prices or policies, no medical advice, no personal data, and it refuses attempts to change its role; answers stay short and plain\n- **Three languages, one experience:** a language switch for English, Dutch and Arabic with a full right-to-left layout for Arabic, the visitor's choice remembered, and suggested questions in each language\n- **Safe by design:** the API key stays on the server, message length and history are capped, there is a simple rate limit per visitor, and a friendly \"busy, try again\" message appears in the visitor's language when the free quota runs out\n- **Fast answers:** I compared Gemini models and chose Flash-Lite, which answers in about a second; the larger model was too slow and often overloaded on the free tier\n- **Tested like a client project:** price questions, a sauna the club doesn't have (correctly \"no\"), a prompt-injection attempt (refused) and a medical question (no advice, refers to a doctor), across all three languages",
+      impact: "The assistant is **live**, and anyone can try it. It turns a service idea into something a small business owner can click and test in seconds, which says more than a pitch.\n\nIt taught me that the real work in an AI product is not the model but the **rules around it**: what it may answer, what it must refuse, how it fails politely, and how it keeps costs and data safe. For a real business I would swap in their own checked FAQ, add a privacy note and use a paid key with a spending limit.",
+      galleryTitles: {
+        chatEn: "Answering a Price Question",
+        chatNl: "Answering in Dutch",
+        chatAr: "Arabic, Right to Left",
+        guardrail: "Refusing a Role Change",
+        mobile: "On a Phone",
+        home: "The Club Website",
       },
     },
     damascene: {

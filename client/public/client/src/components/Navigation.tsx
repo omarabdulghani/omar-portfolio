@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
@@ -15,7 +15,7 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuTop, setMenuTop] = useState(72);
   const [location] = useLocation();
-  const { theme } = useTheme();
+  const { effectiveTheme, toggleTheme, switchable } = useTheme();
   const { language, setLanguage, messages } = useLanguage();
   const isAr = language === "ar";
   const navRef = useRef<HTMLElement>(null);
@@ -88,15 +88,15 @@ export default function Navigation() {
   ];
   
   const glassSurfaceClasses = isDesktopNavSupported
-    ? "bg-slate-950/40 dark:bg-slate-950/40 border-white/10 dark:border-white/5"
-    : "bg-slate-950/80 dark:bg-slate-950/80 backdrop-blur-xl border-white/10 dark:border-white/5";
+    ? "bg-white/70 dark:bg-slate-950/40 border-black/10 dark:border-white/5"
+    : "bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-black/10 dark:border-white/5";
 
   const mobileGlassSurfaceClasses = isMobileMenuSupported
-    ? "bg-slate-950/80 dark:bg-slate-950/80 border-white/10 dark:border-white/5"
-    : "bg-slate-950/95 dark:bg-slate-950/95 backdrop-blur-2xl border-white/10 dark:border-white/5";
+    ? "bg-white/80 dark:bg-slate-950/80 border-black/10 dark:border-white/5"
+    : "bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-black/10 dark:border-white/5";
 
-  const desktopLetsTalkGlassClasses = isDesktopLetsTalkSupported ? "bg-primary/50 hover:bg-primary/60" : "bg-primary/70 hover:bg-primary/80 backdrop-blur-md";
-  const mobileLetsTalkGlassClasses = isMobileLetsTalkSupported ? "bg-primary/50 hover:bg-primary/60" : "bg-primary/70 hover:bg-primary/80 backdrop-blur-md";
+  const desktopLetsTalkGlassClasses = isDesktopLetsTalkSupported ? "bg-primary/90 hover:bg-primary dark:bg-primary/50 dark:hover:bg-primary/60" : "bg-primary/90 hover:bg-primary dark:bg-primary/70 dark:hover:bg-primary/80 backdrop-blur-md";
+  const mobileLetsTalkGlassClasses = isMobileLetsTalkSupported ? "bg-primary/90 hover:bg-primary dark:bg-primary/50 dark:hover:bg-primary/60" : "bg-primary/90 hover:bg-primary dark:bg-primary/70 dark:hover:bg-primary/80 backdrop-blur-md";
 
   const languageButtonLabel = language.toUpperCase();
 
@@ -110,7 +110,7 @@ export default function Navigation() {
       <nav
         ref={navRef}
         className={cn(
-          "fixed top-4 left-4 right-4 md:left-6 md:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[90%] max-w-7xl z-50 transition-all duration-300 rounded-full border border-white/10 dark:border-white/5 px-4 md:px-5 lg:px-6",
+          "fixed top-4 left-4 right-4 md:left-6 md:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[90%] max-w-7xl z-50 transition-all duration-300 rounded-full border border-black/10 dark:border-white/5 px-4 md:px-5 lg:px-6",
           scrolled ? `py-2 shadow-lg ${glassSurfaceClasses}` : `py-4 ${glassSurfaceClasses}`
         )}
         style={{
@@ -125,12 +125,12 @@ export default function Navigation() {
             <img 
               src="/logo/vectorised-760f92c0.svg" 
               alt="OMAR Logo" 
-              className="h-5 md:h-6 w-auto shrink-0" 
+              className="h-5 md:h-6 w-auto shrink-0 invert dark:invert-0" 
             />
             <img 
               src="/logo/on%20hover.svg" 
               alt="OMAR Logo Hover" 
-              className="absolute left-0 top-0 h-5 md:h-6 w-auto transition-opacity duration-300 opacity-0 group-hover:opacity-100" 
+              className="absolute left-0 top-0 h-5 md:h-6 w-auto transition-opacity duration-300 opacity-0 group-hover:opacity-100 invert hue-rotate-180 dark:invert-0 dark:hue-rotate-0" 
             />
           </a>
           </Link>
@@ -143,8 +143,8 @@ export default function Navigation() {
                   className={cn(
                     "text-xs lg:text-sm font-medium transition-all duration-300 px-3 lg:px-4 py-1.5 lg:py-2 rounded-full",
                     location === link.href
-                      ? "bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
-                      : "text-white/70 hover:text-white hover:bg-white/5"
+                      ? "bg-black/5 text-slate-900 dark:bg-white/10 dark:text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                      : "text-slate-600 hover:text-slate-950 hover:bg-black/5 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/5"
                   )}
                   onClick={() => trackEvent("nav_click", { location: "header_desktop", destination: link.href })}
                 >
@@ -156,7 +156,7 @@ export default function Navigation() {
               <button
                 type="button"
                 onClick={() => setIsLanguageMenuOpen((open) => !open)}
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-white/80 dark:hover:text-white"
                 aria-haspopup="menu"
                 aria-expanded={isLanguageMenuOpen}
               >
@@ -192,6 +192,20 @@ export default function Navigation() {
                 </div>
               )}
             </div>
+
+{switchable && (
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("theme_toggle", { location: "header_desktop", theme: effectiveTheme === "dark" ? "light" : "dark" });
+                  toggleTheme();
+                }}
+                className="rounded-full p-2 text-slate-700 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/10 dark:hover:text-white"
+                aria-label={effectiveTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                {effectiveTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            )}
 
             <Link href="/contact">
               <Button
@@ -213,7 +227,7 @@ export default function Navigation() {
               <button
                 type="button"
                 onClick={() => setIsLanguageMenuOpen((open) => !open)}
-                className="inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white hover:bg-white/10"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 hover:bg-black/5 dark:text-white/80 dark:hover:text-white dark:hover:bg-white/10"
                 aria-haspopup="menu"
                 aria-expanded={isLanguageMenuOpen}
               >
@@ -250,8 +264,22 @@ export default function Navigation() {
               )}
             </div>
 
+{switchable && (
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("theme_toggle", { location: "header_mobile", theme: effectiveTheme === "dark" ? "light" : "dark" });
+                  toggleTheme();
+                }}
+                className="rounded-full p-2 text-slate-700 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/10 dark:hover:text-white"
+                aria-label={effectiveTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                {effectiveTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
+            )}
+
             <button
-              className="text-white p-2 transition-colors hover:text-primary"
+              className="text-slate-900 dark:text-white p-2 transition-colors hover:text-primary"
               onClick={() => {
                 if (!isOpen) {
                   trackEvent("mobile_menu_open", { location });

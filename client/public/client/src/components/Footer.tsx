@@ -19,12 +19,12 @@ export default function Footer() {
                 <img 
                   src="/logo/vectorised-760f92c0.svg" 
                   alt="OMAR Logo" 
-                  className="h-6 md:h-7 w-auto shrink-0" 
+                  className="h-6 md:h-7 w-auto shrink-0 invert dark:invert-0" 
                 />
                 <img 
                   src="/logo/on%20hover.svg" 
                   alt="OMAR Logo Hover" 
-                  className="absolute left-0 top-0 h-6 md:h-7 w-auto transition-opacity duration-300 opacity-0 group-hover:opacity-100" 
+                  className="absolute left-0 top-0 h-6 md:h-7 w-auto transition-opacity duration-300 opacity-0 group-hover:opacity-100 invert hue-rotate-180 dark:invert-0 dark:hue-rotate-0" 
                 />
               </a>
             </Link>
