@@ -7,7 +7,6 @@ import { useLanguage } from "@/lib/i18n";
 import { useProjects } from "@/hooks/useProjects";
 import NotFound from "./NotFound";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
-import { useLightModeReady } from "@/contexts/ThemeContext";
 
 // This would typically come from a data file or API
 const projectsData: Record<string, any> = {
@@ -809,8 +808,6 @@ export default function ProjectDetail() {
   const isDamascene = projectId === "damascene-house";
   const isLindehof = projectId === "lindehof-ai-assistant";
   const isMoonlit = projectId === "moonlit-firefly-bloom";
-  // Project pages use the shared case-study layout, which supports light mode.
-  useLightModeReady();
 
   useEffect(() => {
     window.scrollTo(0, 0);

@@ -2,6 +2,15 @@
 <html lang="en" class="dark">
 
   <head>
+    <script>
+      // Apply the saved theme before first paint (no dark/light flash).
+      try {
+        if (localStorage.getItem("portfolio_theme_choice") === "light") {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.style.colorScheme = "light";
+        }
+      } catch (e) {}
+    </script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"

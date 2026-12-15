@@ -9,10 +9,8 @@ import { useLanguage } from "@/lib/i18n";
 import { useEffect, useState, useRef } from "react";
 import { useProjects } from "@/hooks/useProjects";
 import { useLiquidGlass } from "@/hooks/useLiquidGlass";
-import { useLightModeReady } from "@/contexts/ThemeContext";
 
 export default function Home() {
-  useLightModeReady();
   const { language, messages } = useLanguage();
   const isAr = language === "ar";
   const cvResumeHref = "/Omar_Abdulghani_CV.pdf";
