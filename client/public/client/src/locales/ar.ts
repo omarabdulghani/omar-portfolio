@@ -92,7 +92,7 @@ export const ar: LocaleMessages = {
         category: "مشاريع بالذكاء الاصطناعي",
       },
       hallenCity: {
-        title: "HallenCity",
+        title: "HallenCity+",
         description: "نموذج تطبيق شامل ومتكامل لتجربة السينما.",
         category: "تصميم UX/UI وتصميم المنتجات",
       },

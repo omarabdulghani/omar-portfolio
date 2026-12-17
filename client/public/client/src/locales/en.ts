@@ -827,7 +827,7 @@ export const en: LocaleMessages = {
         category: "AI Product Architecture",
       },
       hallenCity: {
-        title: "HallenCity",
+        title: "HallenCity+",
         description: "An inclusive, all-in-one cinema experience app concept.",
         category: "UX/UI & Product Design",
       },

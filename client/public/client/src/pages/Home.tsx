@@ -17,7 +17,7 @@ export default function Home() {
 
   const allProjects = useProjects();
 
-  const featuredIds = ["moonlit-firefly-bloom", "damascene-house", "patronapp", "amstelhof-connect", "moes-tuinen", "pphe-hotel", "theraneck-ecommerce", "hallencity"];
+  const featuredIds = ["moonlit-firefly-bloom", "damascene-house", "patronapp", "amstelhof-connect", "moes-tuinen", "pphe-hotel", "balcony-x", "hallencity"];
   const featuredProjects = featuredIds
     .map(id => allProjects.find(p => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -36,7 +36,7 @@ export default function Home() {
       const isPPHE = p.id === "pphe-hotel";
       const isTheraNeck = p.id === "theraneck-ecommerce";
       const isHallenCity = p.id === "hallencity";
-      const hasVideo = isPatronApp || isMoonlit || isAmstelhof || isMoesTuinen || isPPHE || isTheraNeck || isHallenCity;
+      const hasVideo = isPatronApp || isMoonlit || isBalconyX || isAmstelhof || isMoesTuinen || isPPHE || isHallenCity;
       
       const slideData = isDamascene
         ? messages.heroSlides.slides.damascene
@@ -86,8 +86,8 @@ export default function Home() {
           ? "/images/moes-tuinen gallery/MOES_Tuinen_brand_activation_video_202607210304.mp4"
           : isPPHE
           ? "/images/pphe-hotel-group gallery/pphe_video.mp4"
-          : isTheraNeck
-          ? "/images/theraneck-gallery/Recruiter_portfolio_video_TheraNeck_202607210414.mp4"
+          : isBalconyX
+          ? "/images/balcony-x-gallery/balcony-x-hero.mp4"
           : isHallenCity
           ? "/images/hallencity gallery/hallencity_video.mp4"
           : p.image, 
