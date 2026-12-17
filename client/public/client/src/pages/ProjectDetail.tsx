@@ -50,7 +50,6 @@ const projectsData: Record<string, any> = {
     solutionAsideImage: "/images/theraneck-gallery/card-image.png",
     impact:
       "While not positioned as a fully scaled commercial launch, the project generated meaningful applied learning outcomes:\n\n- Developed practical understanding of dropshipping setup and operational workflows\n- Gained experience implementing **behavioural analytics** and interpreting funnel signals\n- Strengthened intuition for **conversion psychology** and intent measurement\n- Validated interest using observable user actions rather than hypothetical feedback\n- Built confidence in independently initiating, shipping, and evaluating product experiments\n\nOverall, the project accelerated the transition from conceptual UX thinking toward **market-oriented product experimentation** and growth awareness.",
-    tags: ["E-commerce", "UX/UI Design", "Conversion Optimization", "Web Design"],
     tools: [
       "Figma",
       "UX Audits",
@@ -89,7 +88,6 @@ const projectsData: Record<string, any> = {
     challenge: "As MOES Tuinen expanded, **brand awareness** stayed low among **expats and internationals**. Communication on-site was also too informal, making the customer journey less clear. The key priority became a more visible and **accessible brand presence** in Amstelveen.",
     solution: "I developed a **high-impact, low-barrier activation**: a branded pop-up stand, bilingual flyers, and cherry tomato grow-kit giveaways. This was supported by a focused **social media strategy** with an introduction video and a “Meet the Gardener” mini-series to improve reach and engagement.",
     impact: "The intervention strengthened MOES Tuinen's local visibility and digital presence, especially among internationals and younger audiences. The Pure Markt activation also revealed strong volunteer ambassador potential, with members actively engaging the public. Most importantly, MOES received a replicable outreach toolkit (pop-up format, design materials, and content templates) that can be reused for future campaigns and partnerships.",
-    tags: ["Brand Activation", "Community Engagement", "Bilingual Communication", "Social Media Strategy"],
     tools: ["Design-Based Research", "Survey & Interviews", "Figma", "Canva", "Meta Business Suite"],
     image: "/images/project-moes-tuinen.jpg",
     gallery: [
@@ -204,7 +202,6 @@ const projectsData: Record<string, any> = {
     challenge: "Amstelhof staff worked across **fragmented tools** for communication, scheduling, and feedback, which created **operational inefficiencies** and reduced team coordination. At the same time, staff found it difficult to scale **personalized member engagement** because member insights and follow-up actions were scattered.",
     solution: "Using an **iterative, user-centered process** (interviews, survey, focus group, and usability tests), we designed a modular prototype with four core layers: an **Email Center with AI support**, a **Happiness Index & Feedback Feed**, a **Member Interaction & Follow-Up Center**, and a **Staff Center** for tasks, scheduling, messaging, and role-based permissions.",
     impact: "The concept showed strong validation from research and testing: around **500 survey responses**, with **70%** indicating personalized interactions influence loyalty, **68%** saying recognition increases consistency, and **59%** showing interest in rewards-based engagement. The final prototype created a clear roadmap to streamline staff operations and strengthen member retention through proactive, data-informed communication.",
-    tags: ["UX/UI Design", "Service Design", "Internal Operations", "Member Engagement"],
     tools: ["Figma", "Interviews", "Survey Analysis", "Focus Group", "Usability Testing"],
     image: "/images/project-amstelhof-connect.jpg",
     gallery: [
@@ -255,7 +252,6 @@ const projectsData: Record<string, any> = {
     challenge: "Patronaat needed to improve **online communication and reach**, especially for **international visitors** who faced language and inclusion barriers. Existing communication felt too generic, while users asked for a more personal, interactive, and community-driven music venue experience.",
     solution: "I translated the concept into a fully interactive Adobe XD prototype focused on **usability, social connection, and immersion**. Core features included multilingual onboarding, agenda and ticket flow, Spotify/Apple Music-based recommendations, community matching and chat, in-venue games and rewards, and the **Patronaat+** membership layer with exclusive content and benefits.",
     impact: "PatronApp received strong feedback for its **colorful UI, clear navigation, and social features**, and was chosen by Patronaat as the concept to continue. The project delivered a practical roadmap that combined product design and marketing strategy, including launch planning, content direction, and phased implementation from demo toward full technical development.",
-    tags: ["App Concept", "UX/UI Design", "Community Building", "Music Venue Innovation"],
     tools: ["Adobe XD", "User Interviews", "Survey Research", "Ideation Methods", "Prototype Testing"],
     image: "/images/project-patronapp.jpg",
     gallery: [
@@ -307,7 +303,6 @@ const projectsData: Record<string, any> = {
     challenge: "The cinema journey was fragmented across ticketing, snacks, venue information, and engagement touchpoints. Research showed users wanted a smoother end-to-end experience with better convenience, comfort, and accessible interactions while keeping the cinema experience welcoming for all visitors.",
     solution: "We combined desk and field research methods, including stakeholder analysis, interviews, empathy mapping, persona and journey mapping, and concept testing. Based on these insights, I created HallenCity+: an app concept that unifies ticket booking, snack pre-order and pickup, activity discovery, venue navigation, and in-app incident reporting.",
     impact: "User testing validated the concept's clear layout and ease of use, while feedback helped refine features such as map coverage and point-system clarity. The project delivered a practical concept roadmap that can reduce friction, improve customer experience, and strengthen engagement before, during, and after cinema visits.",
-    tags: ["App Concept", "Inclusive Design", "UX/UI Design", "Customer Journey Innovation"],
     tools: ["Adobe XD", "Interview Research", "Empathy Mapping", "Journey Mapping", "Stakeholder Analysis"],
     image: "/images/hallen-city-app.png",
     deviceMockup: {
@@ -343,7 +338,6 @@ const projectsData: Record<string, any> = {
     challenge: "Pro Detailing had **low social engagement**, weak conversion from social channels, and a website experience that needed clearer navigation, stronger product information, and more persuasive conversion paths.",
     solution: "We built a complete strategy across the funnel: digital health check, personas, customer journey and content mapping, competitor and partner analysis, SWOT/TOWS, and channel plans. My core contribution was the **website UX/UI redesign and conversion-focused prototype work** (Adobe XD), including clearer page structure, improved product communication, and stronger CTA flow.",
     impact: "The project provided Pro Detailing with a practical roadmap covering **SEO, social media, email marketing, and web optimization**, supported by measurable targets such as growth in engagement, traffic, CTR, and repeat purchase behavior. The redesign direction created a stronger foundation for turning visits and social traffic into qualified conversions.",
-    tags: ["UI/UX Optimization", "Conversion Strategy", "Digital Marketing Plan", "SEO & Social Media"],
     tools: ["Adobe XD", "Customer Journey Mapping", "SWOT/TOWS", "SMART KPI Framework", "Google Analytics"],
     image: "/images/pro-detaling-project.jpg",
     deviceMockup: {
@@ -390,7 +384,6 @@ const projectsData: Record<string, any> = {
     challenge: "PPHE websites faced recurring **UX friction**, including booking-flow usability issues, missing or inconsistent multilingual content, and technical performance bottlenecks. The challenge was to improve **usability, speed, and conversion potential** while maintaining brand consistency across different teams and properties.",
     solution: "I contributed through a structured optimization workflow: WordPress UX issue resolution, A/B testing hypotheses and prototypes for booking interfaces, GTmetrix-led technical SEO audits, and data analysis using Google Analytics, Google Search Console, and Google Tag Manager. I also created Figma prototypes for page improvements (including Park Plaza Moments and Tozi Events) and coordinated implementation with internal stakeholders and external development partners.",
     impact: "The work created a clearer and more scalable optimization foundation for PPHE's web ecosystem. A/B testing validated high-impact UX changes (including a fixed booking panel approach), while technical audit actions improved page performance priorities and handoff clarity. Overall, the project strengthened decision-making with data-driven insights and improved alignment between UX design, marketing, and development teams.",
-    tags: ["UX/UI Design", "Technical SEO", "A/B Testing", "Conversion Optimization"],
     tools: ["Figma", "WordPress", "Google Analytics", "Google Search Console", "GTmetrix", "Asana"],
     image: "/images/pphe-project.jpg",
     gallery: [
@@ -452,7 +445,6 @@ const projectsData: Record<string, any> = {
     challenge: "Burning Man needed sharper communication around **inclusivity, media exposure, and safety**, while still preserving its unique identity. The key challenge was turning broad brand values into **practical, audience-facing promotion assets**.",
     solution: "We conducted internal and external analysis, competitor comparison, and survey-based insight gathering. From this, we built a focused event-promotion concept and I developed the final poster direction to reflect **brand values, audience fit, and campaign clarity**.",
     impact: "The project delivered a reusable strategy-to-design workflow: from research question setup and survey analysis to creative execution. It produced concrete materials that strengthened how the event could communicate positioning and improve **awareness, consistency, and engagement**.",
-    tags: ["Brand Positioning", "Audience Research", "Event Promotion", "Poster Design"],
     tools: ["Survey Research", "SWOT/PESTLE Analysis", "Competitor Analysis", "Creative Briefing", "Poster Design", "Adobe Photoshop"],
     image: "/images/burningman.jpg",
     gallery: [
@@ -495,7 +487,6 @@ const projectsData: Record<string, any> = {
     challenge: "The artist needed a clearer path to grow visibility and engagement in a crowded music market. The challenge was turning fragmented qualitative and quantitative inputs into a **focused, actionable artist growth plan**.",
     solution: "We combined interview transcription analysis, genre and market research, audience segmentation, and value-creation planning. The final output aligned content direction, audience touchpoints, and brand communication into one coherent strategy framework.",
     impact: "The project delivered a structured roadmap for audience development and stronger artist positioning, including practical recommendations for content and engagement channels. It created a research-backed foundation for **sustainable audience growth** and more consistent brand communication.",
-    tags: ["Artist Strategy", "Music Strategy", "Value Creation", "Audience Insights"],
     tools: ["Interview Analysis", "Market Research", "Audience Segmentation", "Value Proposition Design", "Strategic Planning"],
     image: "/images/jacobdrescher.jpg",
     gallery: [
@@ -532,7 +523,6 @@ const projectsData: Record<string, any> = {
     challenge: "BEEX needed a realistic market-entry plan balancing **commercial opportunity, operational setup, and financial viability**. The team had to translate research into decisions on market approach, risk handling, and measurable objectives.",
     solution: "We produced an integrated package: export plan, export research, organizational analysis, and financial planning. My focus was building the financial foundation and supporting strategic analysis so recommendations remained data-backed and executable.",
     impact: "The outcome provided BEEX with a practical roadmap for Belgium expansion, including strategic priorities, operational considerations, and financial scenarios. It improved decision confidence by connecting **market insights, risk awareness, and budget logic** in one coherent plan.",
-    tags: ["Export Strategy", "Financial Planning", "Market Research", "International Expansion"],
     tools: ["Financial Modeling", "Export Research", "SWOT/PESTLE Analysis", "Operational Planning", "SMART KPI Framing"],
     image: "/images/beex.jpg",
     gallery: [
@@ -574,7 +564,6 @@ const projectsData: Record<string, any> = {
       "- **Answers only from the club's own information:** the assistant gets the club's FAQ as its only source, so it answers about hours, prices and classes, and says so when something isn't covered instead of guessing\n- **Clear rules (guardrails):** no invented prices or policies, no medical advice, no personal data, and it refuses attempts to change its role; answers stay short and plain\n- **Three languages, one experience:** a language switch for English, Dutch and Arabic with a full right-to-left layout for Arabic, the visitor's choice remembered, and suggested questions in each language\n- **Safe by design:** the API key stays on the server, message length and history are capped, there is a simple rate limit per visitor, and a friendly \"busy, try again\" message appears in the visitor's language when the free quota runs out\n- **Fast answers:** I compared Gemini models and chose Flash-Lite, which answers in about a second; the larger model was too slow and often overloaded on the free tier\n- **Tested like a client project:** price questions, a sauna the club doesn't have (correctly \"no\"), a prompt-injection attempt (refused) and a medical question (no advice, refers to a doctor), across all three languages",
     impact:
       "The assistant is **live**, and anyone can try it. It turns a service idea into something a small business owner can click and test in seconds, which says more than a pitch.\n\nIt taught me that the real work in an AI product is not the model but the **rules around it**: what it may answer, what it must refuse, how it fails politely, and how it keeps costs and data safe. For a real business I would swap in their own checked FAQ, add a privacy note and use a paid key with a spending limit.",
-    tags: ["AI Assistant", "Multilingual (EN/NL/AR)", "Guardrails", "Conversation Design"],
     tools: ["Google Gemini (Flash-Lite)", "JavaScript", "HTML & CSS", "Vercel Serverless Functions", "Claude Code", "Google Antigravity"],
     image: "/images/lindehof-gallery/hero.jpg",
     gallery: [
@@ -604,7 +593,6 @@ const projectsData: Record<string, any> = {
       "- **Small but rich:** I focused on the courtyard and the liwan and dropped the entrance corridor and reception hall I first planned, so the spaces people actually spend time in could be done well\n- **One interactive moment:** the world is mostly calm, except for a shared **Arabic coffee set**: pick up the dallah, pour into the cups, sip, spill and pass around dates, because serving coffee is the heart of Damascene hospitality\n- **A welcome guide instead of signs:** an 8-spread guide book on a lectern introduces Damascus, the house, the music and a local story, in a warm \"ahla wa sahla\" tone\n- **Shared mood controls:** one Day/Night button and one Music button (the Syrian folk song Ta'i al-Fay) that change the world for everyone in the room\n- **Built for the headset:** I measured frame times on the Quest 3 and optimised step by step: baked night lamps, one realtime sun or moon, lighter props, and glow effects that switch off when they are not visible",
     impact:
       "A Damascene House is **published and live**. It is my second complete VR world, and more personal than the first. It taught me to design from research and reference images, to choose **one memorable interaction** instead of many small ones, and to trade detail for comfort when a headset sets the limits.\n\nMost of all, it does what I like doing most: turning an idea into a place people enjoy, built to feel welcoming to people from other cultures.",
-    tags: ["Cultural Heritage", "Social VR", "Interaction Design", "World Design"],
     tools: ["Unity", "Altspace Creator SDK", "Claude Code", "Google Antigravity", "Meshy", "Baked Lighting"],
     image: "/images/damascene-gallery/hero.jpg",
     gallery: [
@@ -638,7 +626,6 @@ const projectsData: Record<string, any> = {
       "- **Shared watching:** video projectors on the balcony and the rooftop, plus a lounge TV and an elevator display, so a group can watch together\n- **One control center:** a Balcony World Kiosk where visitors control the projectors, drone shows, games and the weather, so nobody needs instructions\n- **Mood and atmosphere:** weather changes (clear, fog, rain, snow), string lights, a rooftop fireplace and a city skyline\n- **Things to discover:** a playable piano, an elevator and small details that reward exploring\n- **Performance:** baked lighting and optimized assets to keep the world smooth in VR",
     impact:
       "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nMy second world, **A Damascene House**, is now live too: a calm VR visit to a traditional Damascus courtyard house.",
-    tags: ["Social VR", "Unity", "World Design", "AI-Assisted"],
     tools: ["Unity", "Altspace Creator SDK", "Claude Code", "Unity MCP", "Gemini", "Baked Lighting"],
     image: "/images/balcony-x-gallery/hero.jpg",
     gallery: [
@@ -682,7 +669,6 @@ const projectsData: Record<string, any> = {
     challenge: "Developing full-scale interactive rendering loops without heavy third-party engines (like Phaser or React) requires handling low-level canvas delta-timing, state management, particle pipelines, and collision calculations manually without dropping frames.",
     solution: "Architected a strict **state snapshot pattern** that fully isolates a 2,200+ line gameplay core from a 3,200+ line procedural 2D rendering pipeline. Deployed OpenAI Codex to optimize complex mathematical scaling formulas and multi-phase state machine transitions.",
     impact: "Achieved a zero-runtime-dependency interactive build that runs at a locked, stable frame rate. Built a complete responsive infrastructure mapping unique scaling laws and custom Web Audio API architectures across desktop, mobile, and tablet profiles.",
-    tags: ["TypeScript", "Engine Architecture", "AI-Assisted", "Product Design"],
     tools: ["TypeScript", "HTML5 Canvas", "Vite", "Web Audio API", "Unidirectional Snapshot Architecture", "Antigravity IDE", "OpenAI Codex", "Suno AI", "ChatGPT Image 2.0"],
     deviceMockups: [
       {
@@ -806,7 +792,7 @@ export default function ProjectDetail() {
   // Create a single source of truth for tags by merging from useProjects
   const project = rawProject ? {
     ...rawProject,
-    tags: baseProjects.find(p => p.id === projectId)?.tags || rawProject.tags
+    tags: baseProjects.find(p => p.id === projectId)?.tags || rawProject.tags || []
   } : undefined;
   const isTheraNeckEcommerce = projectId === "theraneck-ecommerce";
   const isMoesTuinen = projectId === "moes-tuinen";

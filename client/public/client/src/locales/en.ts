@@ -306,13 +306,11 @@ export const en: LocaleMessages = {
     },
     filters: {
       all: "All",
-      softwareEngineering: "AI Product Architecture",
+      softwareEngineering: "AI-Directed Products",
       uxUiProductDesign: "UX/UI & Product Design",
-      digitalMarketingEcommerce: "Digital Marketing & E-Commerce",
-      creativeStrategyBranding: "Creative Strategy & Branding",
+      digitalMarketingEcommerce: "Digital Marketing, UX & E-Commerce",
+      creativeStrategyBranding: "Creative Brand Strategy & Activation",
       interactiveXr: "Interactive & VR Experiences",
-      brandActivation: "Brand Activation",
-      webOptimizationUxUi: "Web Optimization & UX/UI",
     },
     projects: {
       lindehof: {
@@ -418,6 +416,14 @@ export const en: LocaleMessages = {
       multilingual: "Multilingual (EN/NL/AR)",
       guardrails: "Guardrails",
       conversationDesign: "Conversation Design",
+      designResearch: "Design Research",
+      campaignStrategy: "Campaign Strategy",
+      abTesting: "A/B Testing",
+      technicalSeo: "Technical SEO",
+      inclusiveDesign: "Inclusive Design",
+      exportStrategy: "Export Strategy",
+      swotPestle: "SWOT / PESTLE",
+      brandPositioning: "Brand Positioning",
     },
   },
   projectDetails: {
@@ -799,57 +805,42 @@ export const en: LocaleMessages = {
   heroSlides: {
     viewProject: "VIEW PROJECT",
     independentProject: "Independent Project",
-    categories: {
-      uxUiProductDesign: "UX/UI & Product Design",
-      aiProductArchitecture: "AI Product Architecture",
-      webOptimizationUxUi: "Web Optimization & UX/UI",
-      brandActivation: "Brand Activation",
-    },
     slides: {
       damascene: {
         title: "A Damascene House",
         description: "A social VR visit to a traditional Damascus courtyard house.",
-        category: "Creative Technology",
       },
       balconyX: {
         title: "Balcony X 2.0",
         description: "A social VR world for hanging out together.",
-        category: "Creative Technology",
       },
       pphe: {
         title: "PPHE Hotel Group",
         description: "Enhanced UI/UX for global hotel brands.",
-        category: "Web Optimization & UX/UI",
       },
       theraNeck: {
         title: "TheraNeck | E-commerce Product",
         description: "End-to-end e-commerce concept validation.",
-        category: "AI Product Architecture",
       },
       hallenCity: {
         title: "HallenCity+",
         description: "An inclusive, all-in-one cinema experience app concept.",
-        category: "UX/UI & Product Design",
       },
       patronApp: {
         title: "PatronApp",
         description: "A whole new interactive music experience.",
-        category: "AI Product Architecture",
       },
       moesTuinen: {
         title: "MOES Tuinen",
         description: "An integrated digital and physical brand activation.",
-        category: "Brand Activation",
       },
       moonlit: {
         title: "Moonlit Firefly Bloom",
         description: "An enchanting and cozy arcade game.",
-        category: "UX/UI & Product Design",
       },
       amstelhof: {
         title: "Amstelhof Connect",
         description: "Connecting a vibrant health club community.",
-        category: "UX/UI & Product Design",
       },
     },
   },

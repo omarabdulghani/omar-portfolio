@@ -309,8 +309,6 @@ export interface LocaleMessages {
       digitalMarketingEcommerce: string;
       creativeStrategyBranding: string;
       interactiveXr: string;
-      brandActivation?: string;
-      webOptimizationUxUi?: string;
     };
     projects: {
       balconyX: { description: string };
@@ -374,6 +372,14 @@ export interface LocaleMessages {
       multilingual: string;
       guardrails: string;
       conversationDesign: string;
+      designResearch: string;
+      campaignStrategy: string;
+      abTesting: string;
+      technicalSeo: string;
+      inclusiveDesign: string;
+      exportStrategy: string;
+      swotPestle: string;
+      brandPositioning: string;
     };
   };
   projectDetails: {
@@ -698,23 +704,7 @@ export interface LocaleMessages {
   heroSlides: {
     viewProject: string;
     independentProject: string;
-    categories: {
-      uxUiProductDesign: string;
-      aiProductArchitecture: string;
-      webOptimizationUxUi: string;
-      brandActivation: string;
-    };
-    slides: {
-      balconyX: { title: string; description: string; category: string };
-      damascene: { title: string; description: string; category: string };
-      pphe: { title: string; description: string; category: string };
-      theraNeck: { title: string; description: string; category: string };
-      hallenCity: { title: string; description: string; category: string };
-      patronApp: { title: string; description: string; category: string };
-      moesTuinen: { title: string; description: string; category: string };
-      moonlit: { title: string; description: string; category: string };
-      amstelhof: { title: string; description: string; category: string };
-    };
+    slides: Partial<Record<string, { title: string; description: string }>>;
   };
   cookieConsent?: {
     banner: {

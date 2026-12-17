@@ -22,6 +22,18 @@ export default function Home() {
     .map(id => allProjects.find(p => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const HERO_SLIDE_KEY_BY_ID: Record<string, string> = {
+    "damascene-house": "damascene",
+    "balcony-x": "balconyX",
+    "pphe-hotel": "pphe",
+    "theraneck-ecommerce": "theraNeck",
+    "hallencity": "hallenCity",
+    "patronapp": "patronApp",
+    "moes-tuinen": "moesTuinen",
+    "moonlit-firefly-bloom": "moonlit",
+    "amstelhof-connect": "amstelhof",
+  };
+
   const heroSlides = featuredIds
     .map(id => {
       const p = allProjects.find(proj => proj.id === id);
@@ -30,31 +42,14 @@ export default function Home() {
       const isPatronApp = p.id === "patronapp";
       const isMoonlit = p.id === "moonlit-firefly-bloom";
       const isBalconyX = p.id === "balcony-x";
-      const isDamascene = p.id === "damascene-house";
       const isAmstelhof = p.id === "amstelhof-connect";
       const isMoesTuinen = p.id === "moes-tuinen";
       const isPPHE = p.id === "pphe-hotel";
-      const isTheraNeck = p.id === "theraneck-ecommerce";
       const isHallenCity = p.id === "hallencity";
       const hasVideo = isPatronApp || isMoonlit || isBalconyX || isAmstelhof || isMoesTuinen || isPPHE || isHallenCity;
       
-      const slideData = isDamascene
-        ? messages.heroSlides.slides.damascene
-        : isBalconyX
-        ? messages.heroSlides.slides.balconyX
-        : isPPHE
-        ? messages.heroSlides.slides.pphe
-        : isTheraNeck
-        ? messages.heroSlides.slides.theraNeck
-        : isHallenCity
-        ? messages.heroSlides.slides.hallenCity
-        : isPatronApp
-        ? messages.heroSlides.slides.patronApp
-        : isMoesTuinen
-        ? messages.heroSlides.slides.moesTuinen
-        : isMoonlit
-        ? messages.heroSlides.slides.moonlit
-        : messages.heroSlides.slides.amstelhof;
+      const slideKey = HERO_SLIDE_KEY_BY_ID[p.id] ?? p.id;
+      const slideData = messages.heroSlides.slides[slideKey];
       
       return {
         id: p.id,
@@ -73,7 +68,7 @@ export default function Home() {
         secondaryLogo: isPPHE
           ? "/images/pphe-hotel-group gallery/artotel-logo-png_seeklogo-342919.png"
           : undefined,
-        category: slideData?.category || p.category,
+        category: p.category,
         description: slideData?.description || p.description,
         type: hasVideo ? ("video" as const) : ("image" as const),
         src: isPatronApp

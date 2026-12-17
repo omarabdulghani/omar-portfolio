@@ -64,57 +64,42 @@ export const ar: LocaleMessages = {
   heroSlides: {
     viewProject: "عرض المشروع",
     independentProject: "مشروع مستقل",
-    categories: {
-      uxUiProductDesign: "تصميم UX/UI وتصميم المنتجات",
-      aiProductArchitecture: "مشاريع بالذكاء الاصطناعي",
-      webOptimizationUxUi: "تحسين الويب و UX/UI",
-      brandActivation: "تفعيل العلامة التجارية",
-    },
     slides: {
       damascene: {
         title: "A Damascene House",
         description: "زيارة اجتماعية في الواقع الافتراضي إلى بيت دمشقي تقليدي.",
-        category: "التكنولوجيا الإبداعية",
       },
       balconyX: {
         title: "Balcony X 2.0",
         description: "عالم اجتماعي في الواقع الافتراضي لقضاء الوقت معاً.",
-        category: "التكنولوجيا الإبداعية",
       },
       pphe: {
         title: "PPHE Hotel Group",
         description: "تحسين واجهة وتجربة المستخدم (UI/UX) لعلامات فندقية عالمية.",
-        category: "تحسين الويب و UX/UI",
       },
       theraNeck: {
         title: "TheraNeck | منتج تجارة إلكترونية",
         description: "اختبار لموقع تسوق الكتروني.",
-        category: "مشاريع بالذكاء الاصطناعي",
       },
       hallenCity: {
         title: "HallenCity+",
         description: "نموذج تطبيق شامل ومتكامل لتجربة السينما.",
-        category: "تصميم UX/UI وتصميم المنتجات",
       },
       patronApp: {
         title: "PatronApp",
         description: "تجربة موسيقية تفاعلية جديدة كلياً.",
-        category: "مشاريع بالذكاء الاصطناعي",
       },
       moesTuinen: {
         title: "MOES Tuinen",
         description: "تفعيل متكامل للعلامة التجارية رقمياً وعلى الأرض.",
-        category: "تفعيل العلامة التجارية",
       },
       moonlit: {
         title: "Moonlit Firefly Bloom",
         description: "لعبة آركيد ساحرة ومريحة",
-        category: "تصميم UX/UI وتصميم المنتجات",
       },
       amstelhof: {
         title: "Amstelhof Connect",
         description: "تطبيق لتسهيل عمل موظفين نادي رياضي ومنتجع صحي.",
-        category: "تصميم UX/UI وتصميم المنتجات",
       },
     },
   },
@@ -402,13 +387,11 @@ export const ar: LocaleMessages = {
     },
     filters: {
       all: "الكل",
-      softwareEngineering: "منتجات بالذكاء الاصطناعي",
+      softwareEngineering: "منتجات موجّهة بالذكاء الاصطناعي",
       uxUiProductDesign: "تصميم UX/UI والمنتجات",
-      digitalMarketingEcommerce: "التسويق الرقمي والتجارة الإلكترونية",
-      creativeStrategyBranding: "الاستراتيجية الإبداعية وبناء العلامة التجارية",
+      digitalMarketingEcommerce: "التسويق الرقمي وتجربة المستخدم والتجارة الإلكترونية",
+      creativeStrategyBranding: "استراتيجية العلامة التجارية الإبداعية والتفعيل",
       interactiveXr: "التجارب التفاعلية والواقع الافتراضي",
-      brandActivation: "تفعيل العلامة التجارية",
-      webOptimizationUxUi: "تحسين الويب وتصميم UX/UI",
     },
     projects: {
       lindehof: {
@@ -469,8 +452,8 @@ export const ar: LocaleMessages = {
       },
     },
     tags: {
-      uxUi: "تصميم UX/UI والمنتجات",
-      uxUiDesign: "تصميم UX/UI والمنتجات",
+      uxUi: "تصميم UX/UI",
+      uxUiDesign: "تصميم UX/UI",
       eCommerce: "التجارة الإلكترونية",
       productValidation: "التحقق من المنتج",
       behaviouralAnalytics: "تحليلات السلوك",
@@ -514,6 +497,14 @@ export const ar: LocaleMessages = {
       multilingual: "متعدد اللغات (EN/NL/AR)",
       guardrails: "ضوابط الأمان",
       conversationDesign: "تصميم المحادثة",
+      designResearch: "بحث تصميمي",
+      campaignStrategy: "استراتيجية الحملات",
+      abTesting: "اختبار A/B",
+      technicalSeo: "تحسين محركات البحث التقني",
+      inclusiveDesign: "التصميم الشامل",
+      exportStrategy: "استراتيجية التصدير",
+      swotPestle: "تحليل SWOT / PESTLE",
+      brandPositioning: "تموضع العلامة التجارية",
     },
   },
   projectDetails: {

@@ -4,22 +4,39 @@ import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
 import { useState } from "react";
-import { useProjects } from "@/hooks/useProjects";
+import { useProjects, type ProjectCategoryKey } from "@/hooks/useProjects";
+
+const CANONICAL_CATEGORY_ORDER: ProjectCategoryKey[] = [
+  "interactive-xr",
+  "software-engineering",
+  "ux-ui-product-design",
+  "digital-marketing-ecommerce",
+  "creative-strategy-branding",
+];
 
 export default function Portfolio() {
   const { messages } = useLanguage();
   const [filter, setFilter] = useState("all");
 
-  const categories = [
-    { value: "all", label: messages.portfolio.filters.all },
-    { value: "interactive-xr", label: messages.portfolio.filters.interactiveXr },
-    { value: "software-engineering", label: messages.portfolio.filters.softwareEngineering },
-    { value: "ux-ui-product-design", label: messages.portfolio.filters.uxUiProductDesign },
-    { value: "digital-marketing-ecommerce", label: messages.portfolio.filters.digitalMarketingEcommerce },
-    { value: "creative-strategy-branding", label: messages.portfolio.filters.creativeStrategyBranding }
+  const projects = useProjects();
+
+  const projectCategoryMap = new Map<string, string>(
+    projects.map((project) => [project.categoryValue, project.category])
+  );
+  const orderedCategoryValues = [
+    ...CANONICAL_CATEGORY_ORDER.filter((key) => projectCategoryMap.has(key)),
+    ...Array.from(projectCategoryMap.keys()).filter(
+      (key) => !CANONICAL_CATEGORY_ORDER.includes(key as ProjectCategoryKey)
+    ),
   ];
 
-  const projects = useProjects();
+  const categories = [
+    { value: "all", label: messages.portfolio.filters.all },
+    ...orderedCategoryValues.map((value) => ({
+      value,
+      label: projectCategoryMap.get(value)!,
+    })),
+  ];
 
   const filteredProjects = filter === "all"
     ? projects
