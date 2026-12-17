@@ -626,6 +626,9 @@ const projectsData: Record<string, any> = {
     overviewLinkLabel: "altvr.app/worlds/@balcony",
     primaryActionLabel: "Visit the World on Altspace",
     primaryActionHref: "https://altvr.app/worlds/@balcony",
+    demoVideoSrc: "/images/balcony-x-gallery/balcony-x-reel.mp4",
+    demoVideoPoster: "/images/balcony-x-gallery/balcony-x-reel-poster.jpg",
+    demoVideoLabel: "Watch Demo Video",
     role: "Concept, World Design & AI-Directed Build",
     description:
       "Balcony X 2.0 is a **live social VR world** on Altspace: a rooftop and balcony above a night-time city where friends meet to watch videos together, play, and simply hang out.\n\nIt reimagines the original Balcony X from the first AltspaceVR with a fresh look and new features. I defined the concept, the mood and every interaction, then built it in **Unity** with the Altspace Creator SDK, where I used Claude Code and Google's Antigravity for coding-related tasks.",
@@ -639,16 +642,27 @@ const projectsData: Record<string, any> = {
     tools: ["Unity", "Altspace Creator SDK", "Claude Code", "Unity MCP", "Gemini", "Baked Lighting"],
     image: "/images/balcony-x-gallery/hero.jpg",
     gallery: [
-      { src: "/images/balcony-x-gallery/projector.jpg", title: "Balcony Projector" },
-      { src: "/images/balcony-x-gallery/rooftop-fireplace.jpg", title: "Rooftop Fireplace" },
-      { src: "/images/balcony-x-gallery/balcony-lounge.jpg", title: "Balcony Lounge" },
-      { src: "/images/balcony-x-gallery/tables.jpg", title: "Table Areas" },
-      { src: "/images/balcony-x-gallery/weather-snow.jpg", title: "Weather: Snow" },
-      { src: "/images/balcony-x-gallery/weather-rain.jpg", title: "Weather: Rain" },
-      { src: "/images/balcony-x-gallery/weather-fog.jpg", title: "Weather: Fog" },
-      { src: "/images/balcony-x-gallery/piano.jpg", title: "Playable Piano" },
-      { src: "/images/balcony-x-gallery/elevator.jpg", title: "Elevator" },
-      { src: "/images/balcony-x-gallery/elevator-display.jpg", title: "Elevator Display" }
+      {
+        type: "video",
+        src: "/images/balcony-x-gallery/balcony-x-reel.mp4",
+        poster: "/images/balcony-x-gallery/balcony-x-reel-poster.jpg",
+        alt: "Balcony X 2.0 walkthrough video",
+        title: "World Walkthrough Reel"
+      },
+      { src: "/images/balcony-x-gallery/01-balcony-lounge.jpg", title: "Balcony Lounge" },
+      { src: "/images/balcony-x-gallery/02-table-for-two.jpg", title: "Table for Two" },
+      { src: "/images/balcony-x-gallery/03-playable-piano.jpg", title: "Playable Piano" },
+      { src: "/images/balcony-x-gallery/04-world-kiosk.jpg", title: "Balcony World Kiosk" },
+      { src: "/images/balcony-x-gallery/05-drone-show.jpg", title: "Drone Show" },
+      { src: "/images/balcony-x-gallery/06-rooftop-cinema.jpg", title: "Rooftop Cinema" },
+      { src: "/images/balcony-x-gallery/07-rooftop-fireplace.jpg", title: "Rooftop Fireplace" },
+      { src: "/images/balcony-x-gallery/08-weather-snow.jpg", title: "Weather: Snow" },
+      { src: "/images/balcony-x-gallery/09-fireplace-in-snow.jpg", title: "Fireplace in the Snow" },
+      { src: "/images/balcony-x-gallery/10-weather-fog.jpg", title: "Weather: Fog" },
+      { src: "/images/balcony-x-gallery/11-glass-elevator.jpg", title: "Glass Elevator" },
+      { src: "/images/balcony-x-gallery/12-celebrations.jpg", title: "Celebrations (Birthday Mode)" },
+      { src: "/images/balcony-x-gallery/13-welcome-guide.jpg", title: "Arrival & Welcome Guide" },
+      { src: "/images/balcony-x-gallery/14-balcony-projector.jpg", title: "Balcony Projector" }
     ]
   },
   // "job-scout" was removed on purpose (2026-11-26): Omar's private job-search tool,
@@ -1178,6 +1192,7 @@ export default function ProjectDetail() {
         role: messages.projectDetails.balconyX.role,
         client: messages.projectDetails.balconyX.client,
         primaryActionLabel: messages.projectDetails.balconyX.primaryActionLabel,
+        demoVideoLabel: messages.projectDetails.balconyX.demoVideoLabel,
         description: messages.projectDetails.balconyX.description,
         challenge: messages.projectDetails.balconyX.challenge,
         solution: messages.projectDetails.balconyX.solution,
@@ -1186,16 +1201,21 @@ export default function ProjectDetail() {
           if (!item || typeof item === "string") return item;
 
           const translatedTitles: Record<string, string | undefined> = {
-            "Balcony Projector": messages.projectDetails.balconyX.galleryTitles?.projector,
-            "Rooftop Fireplace": messages.projectDetails.balconyX.galleryTitles?.rooftopFireplace,
+            "World Walkthrough Reel": messages.projectDetails.balconyX.galleryTitles?.walkthroughReel,
             "Balcony Lounge": messages.projectDetails.balconyX.galleryTitles?.balconyLounge,
-            "Table Areas": messages.projectDetails.balconyX.galleryTitles?.tables,
+            "Table for Two": messages.projectDetails.balconyX.galleryTitles?.tableForTwo,
+            "Playable Piano": messages.projectDetails.balconyX.galleryTitles?.playablePiano,
+            "Balcony World Kiosk": messages.projectDetails.balconyX.galleryTitles?.worldKiosk,
+            "Drone Show": messages.projectDetails.balconyX.galleryTitles?.droneShow,
+            "Rooftop Cinema": messages.projectDetails.balconyX.galleryTitles?.rooftopCinema,
+            "Rooftop Fireplace": messages.projectDetails.balconyX.galleryTitles?.rooftopFireplace,
             "Weather: Snow": messages.projectDetails.balconyX.galleryTitles?.weatherSnow,
-            "Weather: Rain": messages.projectDetails.balconyX.galleryTitles?.weatherRain,
+            "Fireplace in the Snow": messages.projectDetails.balconyX.galleryTitles?.fireplaceInSnow,
             "Weather: Fog": messages.projectDetails.balconyX.galleryTitles?.weatherFog,
-            "Playable Piano": messages.projectDetails.balconyX.galleryTitles?.piano,
-            "Elevator": messages.projectDetails.balconyX.galleryTitles?.elevator,
-            "Elevator Display": messages.projectDetails.balconyX.galleryTitles?.elevatorDisplay,
+            "Glass Elevator": messages.projectDetails.balconyX.galleryTitles?.glassElevator,
+            "Celebrations (Birthday Mode)": messages.projectDetails.balconyX.galleryTitles?.celebrations,
+            "Arrival & Welcome Guide": messages.projectDetails.balconyX.galleryTitles?.welcomeGuide,
+            "Balcony Projector": messages.projectDetails.balconyX.galleryTitles?.balconyProjector,
           };
 
           const nextTitle = item.title ? translatedTitles[item.title] ?? item.title : item.title;

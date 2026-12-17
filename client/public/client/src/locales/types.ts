@@ -615,21 +615,27 @@ export interface LocaleMessages {
       role: string;
       client: string;
       primaryActionLabel: string;
+      demoVideoLabel: string;
       description: string;
       challenge: string;
       solution: string;
       impact: string;
       galleryTitles: {
-        projector: string;
-        rooftopFireplace: string;
+        walkthroughReel: string;
         balconyLounge: string;
-        tables: string;
+        tableForTwo: string;
+        playablePiano: string;
+        worldKiosk: string;
+        droneShow: string;
+        rooftopCinema: string;
+        rooftopFireplace: string;
         weatherSnow: string;
-        weatherRain: string;
+        fireplaceInSnow: string;
         weatherFog: string;
-        piano: string;
-        elevator: string;
-        elevatorDisplay: string;
+        glassElevator: string;
+        celebrations: string;
+        welcomeGuide: string;
+        balconyProjector: string;
       };
     };
     moonlit: {
