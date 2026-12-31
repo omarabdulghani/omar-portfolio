@@ -581,6 +581,9 @@ const projectsData: Record<string, any> = {
     overviewLinkLabel: "altvr.app/worlds/@damascene",
     primaryActionLabel: "Visit the World on Altspace",
     primaryActionHref: "https://altvr.app/worlds/@damascene",
+    demoVideoSrc: "/images/damascene-gallery/damascus-film.mp4",
+    demoVideoPoster: "/images/damascene-gallery/damascus-film-poster.jpg",
+    demoVideoLabel: "Watch the Film",
     role: "Concept, Research, World & Interaction Design",
     description:
       "Damascus is a **live social VR world** on Altspace. Friends visit a traditional courtyard house together, then open its street door and walk out into the old city.\n\n**The house** looks inward, as Damascene houses do: plain walls to the street, and all its beauty facing an open courtyard with a fountain, plants and striped ablaq stone. Visitors sit in the shaded **liwan**, climb the stairs to the upper galleries and share Arabic coffee.\n\n**Outside,** winding lanes lead to a square with a creaking water wheel, a covered souq, a khan with striped stone domes, the wall of the Umayyad Mosque and the Nawfara Café.\n\n**This is a tribute to Damascus, not a replica.** I did not try to copy the city street by street. I chose places, crafts and small habits that Damascus is loved for, and brought them together in one walk. The real city is far richer.\n\nDamascus is part of my heritage, and I wanted to welcome visitors the way a Damascene family welcomes its guests. I did the research and the concept, designed every space and interaction, and built it in **Unity**, where I used Claude Code and Google's Antigravity for coding-related tasks.",
@@ -593,6 +596,13 @@ const projectsData: Record<string, any> = {
     tools: ["Unity", "Altspace Creator SDK", "Claude Code", "Google Antigravity", "Meshy", "Baked Lighting"],
     image: "/images/damascene-gallery/hero.jpg",
     gallery: [
+      {
+        type: "video",
+        src: "/images/damascene-gallery/damascus-film.mp4",
+        poster: "/images/damascene-gallery/damascus-film-poster.jpg",
+        alt: "Damascus: a film of the world",
+        title: "Damascus: The Film"
+      },
       { src: "/images/damascene-gallery/courtyard-day.jpg", title: "Courtyard by Day" },
       { src: "/images/damascene-gallery/courtyard-night.jpg", title: "Courtyard at Night" },
       { src: "/images/damascene-gallery/lane.jpg", title: "The Lane Outside the House" },

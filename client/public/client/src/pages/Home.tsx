@@ -39,6 +39,7 @@ export default function Home() {
       const p = allProjects.find(proj => proj.id === id);
       if (!p) return null;
       
+      const isDamascene = p.id === "damascene-house";
       const isPatronApp = p.id === "patronapp";
       const isMoonlit = p.id === "moonlit-firefly-bloom";
       const isBalconyX = p.id === "balcony-x";
@@ -46,7 +47,7 @@ export default function Home() {
       const isMoesTuinen = p.id === "moes-tuinen";
       const isPPHE = p.id === "pphe-hotel";
       const isHallenCity = p.id === "hallencity";
-      const hasVideo = isPatronApp || isMoonlit || isBalconyX || isAmstelhof || isMoesTuinen || isPPHE || isHallenCity;
+      const hasVideo = isDamascene || isPatronApp || isMoonlit || isBalconyX || isAmstelhof || isMoesTuinen || isPPHE || isHallenCity;
       
       const slideKey = HERO_SLIDE_KEY_BY_ID[p.id] ?? p.id;
       const slideData = messages.heroSlides.slides[slideKey];
@@ -71,7 +72,9 @@ export default function Home() {
         category: p.category,
         description: slideData?.description || p.description,
         type: hasVideo ? ("video" as const) : ("image" as const),
-        src: isPatronApp
+        src: isDamascene
+          ? "/images/damascene-gallery/damascus-hero.mp4"
+          : isPatronApp
           ? "/images/patronapp gallery/PatronApp Promo 1.mp4"
           : isMoonlit
           ? "/images/moonlit-gallery/Video_promo_for_game_project_202607201943.mp4"
