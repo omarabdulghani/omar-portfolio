@@ -1244,7 +1244,7 @@ export default function ProjectDetail() {
         p={localizedProject}
         labels={common}
         clientLabel={
-          (isTheraNeckEcommerce ? common.website : isMoonlit || isBalconyX ? common.project : common.client) ?? "Client"
+          (isTheraNeckEcommerce || isMoonlit || isBalconyX ? common.project : common.client) ?? "Client"
         }
         backLabel={common.backToPortfolio}
         letsTalkLabel={messages.nav.letsTalk}
