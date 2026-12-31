@@ -351,7 +351,7 @@ export default function About() {
                       title: messages.about.education.item2.title,
                       school: messages.about.education.item2.school,
                       description: messages.about.education.item2.description,
-                      year: "2018 — 2020",
+                      year: "2018 — 2021",
                       logos: [
                         "/images/inholland logo.jpg"
                       ],
