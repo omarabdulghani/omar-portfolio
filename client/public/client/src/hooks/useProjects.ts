@@ -35,7 +35,7 @@ export function useProjects(): ProjectMetadata[] {
   const definitions: ProjectDefinition[] = [
     {
       id: "damascene-house",
-      title: "A Damascene House",
+      title: messages.projectDetails.damascene.title,
       categoryValue: "interactive-xr",
       image: "/images/damascene-gallery/card.jpg",
       description: messages.portfolio.projects.damascene.description,

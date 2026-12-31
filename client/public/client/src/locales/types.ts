@@ -601,18 +601,28 @@ export interface LocaleMessages {
       role: string;
       client: string;
       primaryActionLabel: string;
+      demoVideoLabel: string;
       description: string;
       challenge: string;
       solution: string;
       impact: string;
       galleryTitles: {
+        film: string;
+        lane: string;
         courtyardDay: string;
-        liwanDay: string;
         courtyardNight: string;
-        coffeePour: string;
-        coffeeSetNight: string;
         liwanEvening: string;
-        guideBook: string;
+        coffeePour: string;
+        waterWheel: string;
+        souq: string;
+        khan: string;
+        souqStreetNight: string;
+        mosqueSquare: string;
+        lowPoly: string;
+        nawfaraCafe: string;
+        shadowTheatre: string;
+        storyteller: string;
+        infoCard: string;
       };
     };
     balconyX: {

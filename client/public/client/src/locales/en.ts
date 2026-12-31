@@ -319,7 +319,7 @@ export const en: LocaleMessages = {
       },
       damascene: {
         description:
-          "A live social VR visit to a traditional Damascus courtyard house: a fountain, striped stone, a shaded liwan, and an Arabic coffee set you can pour and share with friends.",
+          "A live social VR tribute to Damascus: visit a traditional courtyard house, share Arabic coffee, then step outside into winding lanes, a covered souq and a lamplit café square.",
       },
       balconyX: {
         description:
@@ -690,23 +690,33 @@ export const en: LocaleMessages = {
       },
     },
     damascene: {
-      title: "A Damascene House",
-      subtitle: "A Social VR Visit to a Traditional Damascus Courtyard House",
+      title: "Damascus",
+      subtitle: "A Social VR Tribute to a Damascene House and the Old City Around It",
       role: "Concept, Research, World & Interaction Design",
       client: "Self-Initiated · Altspace",
       primaryActionLabel: "Visit the World on Altspace",
-      description: "A Damascene House is a **live social VR world** on Altspace where friends visit a traditional Damascus courtyard house together. A Damascene house looks inward: plain walls to the street, and all its beauty facing an open courtyard with a fountain, plants and striped ablaq stone. Visitors walk through the courtyard, sit in the shaded **liwan**, climb the stairs to the upper galleries and share Arabic coffee.\n\nDamascus is part of my heritage, and I wanted to welcome visitors the way a Damascene family welcomes its guests. I did the research and the concept, designed every space and interaction, and built it in **Unity**, where I used Claude Code and Google's Antigravity for coding-related tasks.",
-      challenge: "For the past 15 years, Syria has mostly been in the news because of war. Many people know little about it beyond the conflict, and many have been put off visiting. I wanted to show a different side: the calm, the hospitality and the beauty of a Damascene home.\n\nSo I built this house on Altspace, a social VR platform where people meet online and share experiences together. Visitors can step into a piece of Damascus from home, learn about the house and the city, and perhaps feel like visiting the real Damascus one day. The challenge was to make it feel **calm, real and lived-in** rather than like a museum, tell its story without walls of text, and keep it running smoothly on a **standalone Quest 3** headset. That meant low-poly models instead of high-end graphics: I used Meshy to generate props based on traditional Damascene furniture and objects, and kept every asset light enough for Altspace to run without lag.",
-      solution: "- **Small but rich:** I focused on the courtyard and the liwan and dropped the entrance corridor and reception hall I first planned, so the spaces people actually spend time in could be done well\n- **One interactive moment:** the world is mostly calm, except for a shared **Arabic coffee set**: pick up the dallah, pour into the cups, sip, spill and pass around dates, because serving coffee is the heart of Damascene hospitality\n- **A welcome guide instead of signs:** an 8-spread guide book on a lectern introduces Damascus, the house, the music and a local story, in a warm \"ahla wa sahla\" tone\n- **Shared mood controls:** one Day/Night button and one Music button (the Syrian folk song Ta'i al-Fay) that change the world for everyone in the room\n- **Built for the headset:** I measured frame times on the Quest 3 and optimised step by step: baked night lamps, one realtime sun or moon, lighter props, and glow effects that switch off when they are not visible",
-      impact: "A Damascene House is **published and live**. It is my second complete VR world, and more personal than the first. It taught me to design from research and reference images, to choose **one memorable interaction** instead of many small ones, and to trade detail for comfort when a headset sets the limits.\n\nMost of all, it does what I like doing most: turning an idea into a place people enjoy, built to feel welcoming to people from other cultures.",
+      demoVideoLabel: "Watch the Film",
+      description: "Damascus is a **live social VR world** on Altspace. Friends visit a traditional courtyard house together, then open its street door and walk out into the old city.\n\n**The house** looks inward, as Damascene houses do: plain walls to the street, and all its beauty facing an open courtyard with a fountain, plants and striped ablaq stone. Visitors sit in the shaded **liwan**, climb the stairs to the upper galleries and share Arabic coffee.\n\n**Outside,** winding lanes lead to a square with a creaking water wheel, a covered souq, a khan with striped stone domes, the wall of the Umayyad Mosque and the Nawfara Café.\n\n**This is a tribute to Damascus, not a replica.** I did not try to copy the city street by street. I chose places, crafts and small habits that Damascus is loved for, and brought them together in one walk. The real city is far richer.\n\nDamascus is part of my heritage, and I wanted to welcome visitors the way a Damascene family welcomes its guests. I did the research and the concept, designed every space and interaction, and built it in **Unity**, where I used Claude Code and Google's Antigravity for coding-related tasks.",
+      challenge: "For the past 15 years, Syria has mostly been in the news because of war. Many people know little about it beyond the conflict, and many have been put off visiting. I wanted to show a different side: the calm, the hospitality and the beauty of a Damascene home, and the life in the streets around it.\n\nSo I built this world on Altspace, a social VR platform where people meet online and share experiences together. Visitors can get a taste of Damascus from home, learn about the house and the city, and perhaps feel like visiting the real Damascus one day. The challenge was to make it feel **calm, warm and lived-in** rather than like a museum, tell its story without walls of text, and keep it running smoothly on a **standalone Quest 3** headset, even with a whole neighbourhood outside the door. That meant low-poly models instead of high-end graphics: I used Meshy to generate props based on traditional Damascene furniture and objects, and kept every asset light enough for Altspace to run.",
+      solution: "- **From one house to a walk through the old city:** the first version was only the courtyard house. Then I opened the street door and added the lanes, the souq, the khan and the mosque square\n- **Inspired by real places, not copied from them:** the water wheel is borrowed from the city of Hama, the covered souq is a small tribute to Souq al-Hamidiyeh, and the domed hall is inspired by Khan As'ad Pasha, built around 1752\n- **Things to do together:** pour and share **Arabic coffee**, pound ice cream the way the Bakdash shop does, blow a glass vase, lay a mosaic and play with shadow puppets\n- **45 short stories instead of walls of text:** blue \"i\" buttons beside the shops and sights each open one short, researched story about Damascus and Syria. A guide book introduces the house, and a small compass on your wrist opens a map of the lanes\n- **Neighbours in their own words:** an old television plays a 1991 interview in which Jewish, Christian and Muslim neighbours talk about sharing one Damascus house\n- **Shared mood controls:** one Day/Night button and one Music button (the oud song Ya Mal El Sham, performed by Kutaibeh Ismail) that change the world for everyone in the room\n- **Built for the headset:** I measured frame times on the Quest 3 and optimised step by step: baked night lamps, one realtime sun or moon, lighter props, and simpler copies of the heaviest objects when they are far away",
+      impact: "Damascus is **published and live**. It is my second complete VR world, and more personal than the first. It started as one quiet house and grew into a walk through an old city. It taught me to design from research and reference images, to **capture the feeling of a place** instead of copying it, and to trade detail for comfort when a headset sets the limits.\n\nMost of all, it does what I like doing most: turning an idea into a place people enjoy, built to feel welcoming to people from other cultures.",
       galleryTitles: {
+        film: "Damascus: The Film",
+        lane: "The Lane Outside the House",
         courtyardDay: "Courtyard by Day",
-        liwanDay: "The Liwan",
-        liwanEvening: "The Liwan in the Evening",
         courtyardNight: "Courtyard at Night",
+        liwanEvening: "The Liwan in the Evening",
         coffeePour: "Pouring Arabic Coffee",
-        coffeeSetNight: "Coffee Set at Night",
-        guideBook: "Welcome Guide Book",
+        waterWheel: "The Water Wheel Square",
+        souq: "The Covered Souq",
+        khan: "The Khan, Inspired by Khan As'ad Pasha",
+        souqStreetNight: "The Souq Street at Night",
+        mosqueSquare: "The Mosque Square",
+        lowPoly: "The Same Square in Low-Poly Triangles",
+        nawfaraCafe: "Nawfara Café",
+        shadowTheatre: "Shadow Theatre",
+        storyteller: "The Storyteller's Corner",
+        infoCard: "One of the 45 Stories",
       },
     },
     balconyX: {
@@ -719,7 +729,7 @@ export const en: LocaleMessages = {
       description: "Balcony X 2.0 is a **live social VR world** on Altspace: a rooftop and balcony above a night-time city where friends meet to watch videos together, play, and simply hang out.\n\nIt reimagines the original Balcony X from the first AltspaceVR with a fresh look and new features. I defined the concept, the mood and every interaction, then built it in **Unity** with the Altspace Creator SDK, where I used Claude Code and Google's Antigravity for coding-related tasks.",
       challenge: "Social VR spaces often feel empty or confusing: people arrive, don't know what to do, and leave. The challenge was to design a place that feels **cozy and alive the moment you arrive**, gives groups of friends **easy shared activities**, and still runs smoothly on standalone VR headsets with strict performance limits.",
       solution: "- **Shared watching:** video projectors on the balcony and the rooftop, plus a lounge TV and an elevator display, so a group can watch together\n- **One control center:** a Balcony World Kiosk where visitors control the projectors, drone shows, games and the weather, so nobody needs instructions\n- **Mood and atmosphere:** weather changes (clear, fog, rain, snow), string lights, a rooftop fireplace and a city skyline\n- **Things to discover:** a playable piano, an elevator and small details that reward exploring\n- **Performance:** baked lighting and optimized assets to keep the world smooth in VR",
-      impact: "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nMy second world, **A Damascene House**, is now live too: a calm VR visit to a traditional Damascus courtyard house.",
+      impact: "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nMy second world, **Damascus**, is now live too: a calm VR visit to a traditional courtyard house and the old city lanes around it.",
       galleryTitles: {
         walkthroughReel: "World Walkthrough Reel",
         balconyLounge: "Balcony Lounge",
@@ -807,8 +817,8 @@ export const en: LocaleMessages = {
     independentProject: "Independent Project",
     slides: {
       damascene: {
-        title: "A Damascene House",
-        description: "A social VR visit to a traditional Damascus courtyard house.",
+        title: "Damascus",
+        description: "A social VR tribute to a Damascene house and the old city around it.",
       },
       balconyX: {
         title: "Balcony X 2.0",

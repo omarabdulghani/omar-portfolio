@@ -573,8 +573,8 @@ const projectsData: Record<string, any> = {
     ]
   },
   "damascene-house": {
-    title: "A Damascene House",
-    subtitle: "A Social VR Visit to a Traditional Damascus Courtyard House",
+    title: "Damascus",
+    subtitle: "A Social VR Tribute to a Damascene House and the Old City Around It",
     year: "2026",
     client: "Self-Initiated · Altspace",
     overviewLinkHref: "https://altvr.app/worlds/@damascene",
@@ -583,23 +583,31 @@ const projectsData: Record<string, any> = {
     primaryActionHref: "https://altvr.app/worlds/@damascene",
     role: "Concept, Research, World & Interaction Design",
     description:
-      "A Damascene House is a **live social VR world** on Altspace where friends visit a traditional Damascus courtyard house together. A Damascene house looks inward: plain walls to the street, and all its beauty facing an open courtyard with a fountain, plants and striped ablaq stone. Visitors walk through the courtyard, sit in the shaded **liwan**, climb the stairs to the upper galleries and share Arabic coffee.\n\nDamascus is part of my heritage, and I wanted to welcome visitors the way a Damascene family welcomes its guests. I did the research and the concept, designed every space and interaction, and built it in **Unity**, where I used Claude Code and Google's Antigravity for coding-related tasks.",
+      "Damascus is a **live social VR world** on Altspace. Friends visit a traditional courtyard house together, then open its street door and walk out into the old city.\n\n**The house** looks inward, as Damascene houses do: plain walls to the street, and all its beauty facing an open courtyard with a fountain, plants and striped ablaq stone. Visitors sit in the shaded **liwan**, climb the stairs to the upper galleries and share Arabic coffee.\n\n**Outside,** winding lanes lead to a square with a creaking water wheel, a covered souq, a khan with striped stone domes, the wall of the Umayyad Mosque and the Nawfara Café.\n\n**This is a tribute to Damascus, not a replica.** I did not try to copy the city street by street. I chose places, crafts and small habits that Damascus is loved for, and brought them together in one walk. The real city is far richer.\n\nDamascus is part of my heritage, and I wanted to welcome visitors the way a Damascene family welcomes its guests. I did the research and the concept, designed every space and interaction, and built it in **Unity**, where I used Claude Code and Google's Antigravity for coding-related tasks.",
     challenge:
-      "For the past 15 years, Syria has mostly been in the news because of war. Many people know little about it beyond the conflict, and many have been put off visiting. I wanted to show a different side: the calm, the hospitality and the beauty of a Damascene home.\n\nSo I built this house on Altspace, a social VR platform where people meet online and share experiences together. Visitors can step into a piece of Damascus from home, learn about the house and the city, and perhaps feel like visiting the real Damascus one day. The challenge was to make it feel **calm, real and lived-in** rather than like a museum, tell its story without walls of text, and keep it running smoothly on a **standalone Quest 3** headset. That meant low-poly models instead of high-end graphics: I used Meshy to generate props based on traditional Damascene furniture and objects, and kept every asset light enough for Altspace to run without lag.",
+      "For the past 15 years, Syria has mostly been in the news because of war. Many people know little about it beyond the conflict, and many have been put off visiting. I wanted to show a different side: the calm, the hospitality and the beauty of a Damascene home, and the life in the streets around it.\n\nSo I built this world on Altspace, a social VR platform where people meet online and share experiences together. Visitors can get a taste of Damascus from home, learn about the house and the city, and perhaps feel like visiting the real Damascus one day. The challenge was to make it feel **calm, warm and lived-in** rather than like a museum, tell its story without walls of text, and keep it running smoothly on a **standalone Quest 3** headset, even with a whole neighbourhood outside the door. That meant low-poly models instead of high-end graphics: I used Meshy to generate props based on traditional Damascene furniture and objects, and kept every asset light enough for Altspace to run.",
     solution:
-      "- **Small but rich:** I focused on the courtyard and the liwan and dropped the entrance corridor and reception hall I first planned, so the spaces people actually spend time in could be done well\n- **One interactive moment:** the world is mostly calm, except for a shared **Arabic coffee set**: pick up the dallah, pour into the cups, sip, spill and pass around dates, because serving coffee is the heart of Damascene hospitality\n- **A welcome guide instead of signs:** an 8-spread guide book on a lectern introduces Damascus, the house, the music and a local story, in a warm \"ahla wa sahla\" tone\n- **Shared mood controls:** one Day/Night button and one Music button (the Syrian folk song Ta'i al-Fay) that change the world for everyone in the room\n- **Built for the headset:** I measured frame times on the Quest 3 and optimised step by step: baked night lamps, one realtime sun or moon, lighter props, and glow effects that switch off when they are not visible",
+      "- **From one house to a walk through the old city:** the first version was only the courtyard house. Then I opened the street door and added the lanes, the souq, the khan and the mosque square\n- **Inspired by real places, not copied from them:** the water wheel is borrowed from the city of Hama, the covered souq is a small tribute to Souq al-Hamidiyeh, and the domed hall is inspired by Khan As'ad Pasha, built around 1752\n- **Things to do together:** pour and share **Arabic coffee**, pound ice cream the way the Bakdash shop does, blow a glass vase, lay a mosaic and play with shadow puppets\n- **45 short stories instead of walls of text:** blue \"i\" buttons beside the shops and sights each open one short, researched story about Damascus and Syria. A guide book introduces the house, and a small compass on your wrist opens a map of the lanes\n- **Neighbours in their own words:** an old television plays a 1991 interview in which Jewish, Christian and Muslim neighbours talk about sharing one Damascus house\n- **Shared mood controls:** one Day/Night button and one Music button (the oud song Ya Mal El Sham, performed by Kutaibeh Ismail) that change the world for everyone in the room\n- **Built for the headset:** I measured frame times on the Quest 3 and optimised step by step: baked night lamps, one realtime sun or moon, lighter props, and simpler copies of the heaviest objects when they are far away",
     impact:
-      "A Damascene House is **published and live**. It is my second complete VR world, and more personal than the first. It taught me to design from research and reference images, to choose **one memorable interaction** instead of many small ones, and to trade detail for comfort when a headset sets the limits.\n\nMost of all, it does what I like doing most: turning an idea into a place people enjoy, built to feel welcoming to people from other cultures.",
+      "Damascus is **published and live**. It is my second complete VR world, and more personal than the first. It started as one quiet house and grew into a walk through an old city. It taught me to design from research and reference images, to **capture the feeling of a place** instead of copying it, and to trade detail for comfort when a headset sets the limits.\n\nMost of all, it does what I like doing most: turning an idea into a place people enjoy, built to feel welcoming to people from other cultures.",
     tools: ["Unity", "Altspace Creator SDK", "Claude Code", "Google Antigravity", "Meshy", "Baked Lighting"],
     image: "/images/damascene-gallery/hero.jpg",
     gallery: [
       { src: "/images/damascene-gallery/courtyard-day.jpg", title: "Courtyard by Day" },
-      { src: "/images/damascene-gallery/liwan-day.jpg", title: "The Liwan" },
       { src: "/images/damascene-gallery/courtyard-night.jpg", title: "Courtyard at Night" },
-      { src: "/images/damascene-gallery/coffee-pour.jpg", title: "Pouring Arabic Coffee" },
-      { src: "/images/damascene-gallery/coffee-set-night.jpg", title: "Coffee Set at Night" },
+      { src: "/images/damascene-gallery/lane.jpg", title: "The Lane Outside the House" },
       { src: "/images/damascene-gallery/liwan-evening.jpg", title: "The Liwan in the Evening" },
-      { src: "/images/damascene-gallery/guide-book.jpg", title: "Welcome Guide Book" }
+      { src: "/images/damascene-gallery/coffee-pour.jpg", title: "Pouring Arabic Coffee" },
+      { src: "/images/damascene-gallery/water-wheel.jpg", title: "The Water Wheel Square" },
+      { src: "/images/damascene-gallery/souq.jpg", title: "The Covered Souq" },
+      { src: "/images/damascene-gallery/khan.jpg", title: "The Khan, Inspired by Khan As'ad Pasha" },
+      { src: "/images/damascene-gallery/souq-street-night.jpg", title: "The Souq Street at Night" },
+      { src: "/images/damascene-gallery/mosque-square.jpg", title: "The Mosque Square" },
+      { src: "/images/damascene-gallery/low-poly.jpg", title: "The Same Square in Low-Poly Triangles" },
+      { src: "/images/damascene-gallery/nawfara-cafe.jpg", title: "Nawfara Café" },
+      { src: "/images/damascene-gallery/shadow-theatre.jpg", title: "Shadow Theatre" },
+      { src: "/images/damascene-gallery/storyteller.jpg", title: "The Storyteller's Corner" },
+      { src: "/images/damascene-gallery/info-card.jpg", title: "One of the 45 Stories" }
     ]
   },
   "balcony-x": {
@@ -622,7 +630,7 @@ const projectsData: Record<string, any> = {
     solution:
       "- **Shared watching:** video projectors on the balcony and the rooftop, plus a lounge TV and an elevator display, so a group can watch together\n- **One control center:** a Balcony World Kiosk where visitors control the projectors, drone shows, games and the weather, so nobody needs instructions\n- **Mood and atmosphere:** weather changes (clear, fog, rain, snow), string lights, a rooftop fireplace and a city skyline\n- **Things to discover:** a playable piano, an elevator and small details that reward exploring\n- **Performance:** baked lighting and optimized assets to keep the world smooth in VR",
     impact:
-      "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nMy second world, **A Damascene House**, is now live too: a calm VR visit to a traditional Damascus courtyard house.",
+      "Balcony X 2.0 is **published and live**. It is my first complete VR world and taught me how to direct a large, multi-system creative build from idea to release: designing for groups instead of single users, balancing atmosphere with headset performance, and making features discoverable without a manual.\n\nMy second world, **Damascus**, is now live too: a calm VR visit to a traditional courtyard house and the old city lanes around it.",
     tools: ["Unity", "Altspace Creator SDK", "Claude Code", "Unity MCP", "Gemini", "Baked Lighting"],
     image: "/images/balcony-x-gallery/hero.jpg",
     gallery: [
@@ -1141,6 +1149,7 @@ export default function ProjectDetail() {
         role: messages.projectDetails.damascene.role,
         client: messages.projectDetails.damascene.client,
         primaryActionLabel: messages.projectDetails.damascene.primaryActionLabel,
+        demoVideoLabel: messages.projectDetails.damascene.demoVideoLabel,
         description: messages.projectDetails.damascene.description,
         challenge: messages.projectDetails.damascene.challenge,
         solution: messages.projectDetails.damascene.solution,
@@ -1149,13 +1158,22 @@ export default function ProjectDetail() {
           if (!item || typeof item === "string") return item;
 
           const translatedTitles: Record<string, string | undefined> = {
+            "Damascus: The Film": messages.projectDetails.damascene.galleryTitles?.film,
+            "The Lane Outside the House": messages.projectDetails.damascene.galleryTitles?.lane,
             "Courtyard by Day": messages.projectDetails.damascene.galleryTitles?.courtyardDay,
-            "The Liwan": messages.projectDetails.damascene.galleryTitles?.liwanDay,
             "Courtyard at Night": messages.projectDetails.damascene.galleryTitles?.courtyardNight,
-            "Pouring Arabic Coffee": messages.projectDetails.damascene.galleryTitles?.coffeePour,
-            "Coffee Set at Night": messages.projectDetails.damascene.galleryTitles?.coffeeSetNight,
             "The Liwan in the Evening": messages.projectDetails.damascene.galleryTitles?.liwanEvening,
-            "Welcome Guide Book": messages.projectDetails.damascene.galleryTitles?.guideBook,
+            "Pouring Arabic Coffee": messages.projectDetails.damascene.galleryTitles?.coffeePour,
+            "The Water Wheel Square": messages.projectDetails.damascene.galleryTitles?.waterWheel,
+            "The Covered Souq": messages.projectDetails.damascene.galleryTitles?.souq,
+            "The Khan, Inspired by Khan As'ad Pasha": messages.projectDetails.damascene.galleryTitles?.khan,
+            "The Souq Street at Night": messages.projectDetails.damascene.galleryTitles?.souqStreetNight,
+            "The Mosque Square": messages.projectDetails.damascene.galleryTitles?.mosqueSquare,
+            "The Same Square in Low-Poly Triangles": messages.projectDetails.damascene.galleryTitles?.lowPoly,
+            "Nawfara Café": messages.projectDetails.damascene.galleryTitles?.nawfaraCafe,
+            "Shadow Theatre": messages.projectDetails.damascene.galleryTitles?.shadowTheatre,
+            "The Storyteller's Corner": messages.projectDetails.damascene.galleryTitles?.storyteller,
+            "One of the 45 Stories": messages.projectDetails.damascene.galleryTitles?.infoCard,
           };
 
           const nextTitle = item.title ? translatedTitles[item.title] ?? item.title : item.title;
