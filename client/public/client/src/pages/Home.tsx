@@ -339,7 +339,7 @@ export default function Home() {
                           {slide.category}
                         </Badge>
                       </h3>
-                      <p className="text-white/80 text-xs lg:text-sm mt-1 lg:mt-2 line-clamp-2 leading-relaxed">
+                      <p className="text-white/80 text-xs lg:text-sm mt-1 lg:mt-2 line-clamp-2 leading-relaxed text-balance">
                         {slide.description}
                       </p>
                     </div>

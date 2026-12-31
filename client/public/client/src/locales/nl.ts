@@ -820,7 +820,7 @@ export const nl: LocaleMessages = {
     slides: {
       damascene: {
         title: "Damascus",
-        description: "Een sociaal VR-eerbetoon aan een Damasceens huis en de oude stad eromheen.",
+        description: "Een VR-eerbetoon aan een Damasceens huis en de oude stad eromheen.",
       },
       balconyX: {
         title: "Balcony X 2.0",
